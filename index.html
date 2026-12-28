@@ -1,571 +1,451 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#07152e">
-<title>DZ STUDY | منصة التعليم الجزائرية</title>
+<meta name="description" content="DZ STUDY - منصة تعليمية جزائرية للمراجعة والتعلم من الابتدائي إلى البكالوريا">
+<title>DZ STUDY | المنصة التعليمية الجزائرية</title>
 <style>
 :root{
---bg:#07152e;--panel:#102544;--card:#142e53;
---blue:#168cff;--cyan:#25d9ff;--text:#f4f8ff;
---muted:#a7bdd9;--border:#24466e
+ --bg:#07152e;--panel:#102344;--panel2:#142c50;
+ --text:#f4f8ff;--muted:#a8bad4;--blue:#2589ff;
+ --cyan:#39d5ff;--border:#29466c;--shadow:0 12px 35px #0004;
 }
 body.light{
---bg:#edf4ff;--panel:#fff;--card:#e4edfb;
---text:#14233d;--muted:#5d708a;--border:#cad8eb
+ --bg:#edf4ff;--panel:#fff;--panel2:#e2edfc;
+ --text:#10213b;--muted:#526781;--border:#cbdcf1;
+ --shadow:0 12px 30px #18345b12;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
 body{
-margin:0;background:radial-gradient(circle at top,#123b6b,var(--bg) 65%);
-color:var(--text);font-family:Arial,Tahoma,sans-serif
+ margin:0;background:var(--bg);color:var(--text);
+ font-family:Arial,Tahoma,sans-serif;transition:.25s;
 }
 button,input,select{font:inherit}
+button{cursor:pointer}
 header{
-position:sticky;top:0;z-index:10;background:var(--bg);
-border-bottom:1px solid var(--border);padding:13px 4%;
-display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap
+ padding:20px 5%;background:linear-gradient(120deg,#07152e,#123d76);
+ border-bottom:1px solid #ffffff20;
 }
-.logo{font-size:25px;font-weight:900;color:var(--cyan)}
-.logo span{color:var(--text)}
-button,.btn{
-border:0;border-radius:10px;background:var(--blue);
-color:white;padding:11px 15px;cursor:pointer;text-decoration:none;
-display:inline-block;margin:3px
+.header{max-width:1200px;margin:auto;display:flex;
+ justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+.logo{font-size:27px;font-weight:900;letter-spacing:1px}
+.logo span{color:var(--cyan)}
+.tagline{color:#c4d8f4;font-size:13px;margin-top:5px}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+ border:1px solid var(--border);border-radius:12px;
+ padding:10px 15px;background:var(--panel2);color:var(--text)
 }
-.secondary{background:var(--card);border:1px solid var(--border)}
-.hero{text-align:center;padding:48px 15px 30px}
-.hero h1{font-size:clamp(30px,6vw,48px);margin:12px}
-.hero h1 span{color:var(--cyan)}
-.hero p{color:var(--muted);line-height:1.9}
-.container{max-width:1150px;margin:auto;padding:18px}
-.panel{
-background:var(--panel);border:1px solid var(--border);
-border-radius:17px;padding:20px;margin-bottom:18px
+.btn.primary{background:linear-gradient(120deg,#1479f5,#20b9ec);
+ color:white;border:0;font-weight:bold}
+nav{
+ display:flex;gap:8px;overflow-x:auto;padding:12px 5%;
+ background:var(--panel);border-bottom:1px solid var(--border);
+ position:sticky;top:0;z-index:10
 }
-.heading{font-size:20px;margin:0 0 16px}
-.grid{
-display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px
+nav button{white-space:nowrap}
+main{max-width:1200px;margin:auto;padding:22px 5% 60px}
+.hero{
+ padding:35px 25px;border-radius:24px;
+ background:linear-gradient(120deg,#103b76,#087fba);
+ box-shadow:var(--shadow);position:relative;overflow:hidden
 }
-.tile{
-background:var(--card);border:1px solid var(--border);
-border-radius:13px;padding:17px 10px;text-align:center;
-cursor:pointer;transition:.2s
+.hero:after{
+ content:"";position:absolute;width:210px;height:210px;
+ border:35px solid #ffffff12;border-radius:50%;
+ left:-50px;top:-70px
 }
-.tile:hover,.tile.active{
-border-color:var(--cyan);transform:translateY(-3px);
-box-shadow:0 0 18px #168cff33
+.hero h1{font-size:clamp(25px,5vw,42px);margin:0 0 12px}
+.hero p{line-height:1.8;color:#e0efff;max-width:650px}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap}
+.stats,.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px;margin:20px 0}
+.card{
+ background:var(--panel);border:1px solid var(--border);
+ border-radius:17px;padding:17px;box-shadow:var(--shadow)
 }
-.emoji{display:block;font-size:27px;margin-bottom:8px}
+.stat strong{display:block;font-size:25px;color:var(--cyan);margin-bottom:5px}
+.stat span,.muted{color:var(--muted);font-size:13px}
+.section-title{font-size:22px;margin:28px 0 14px}
+.card h3{margin:5px 0 10px}
+.card p{color:var(--muted);line-height:1.7;font-size:14px}
+.card button{margin-top:8px}
+.page{display:none}
+.page.active{display:block;animation:fade .25s}
+@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
 .filters{
-display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:11px
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:10px;background:var(--panel);padding:15px;
+ border:1px solid var(--border);border-radius:17px;margin:15px 0
 }
-input,select,textarea{
-width:100%;padding:13px;border-radius:10px;
-background:var(--card);border:1px solid var(--border);
-color:var(--text);outline:none;margin:4px 0
+input,select{
+ width:100%;padding:12px;border:1px solid var(--border);
+ border-radius:11px;background:var(--bg);color:var(--text);outline:none
 }
 .resource{
-background:var(--card);border:1px solid var(--border);
-border-radius:12px;padding:16px;margin:12px 0
+ display:flex;justify-content:space-between;align-items:center;
+ gap:12px;flex-wrap:wrap
 }
-.resource h3{margin:0 0 10px}
-.resource p{color:var(--muted);font-size:13px;line-height:1.7}
-.resource a{color:var(--cyan);font-weight:bold;text-decoration:none}
-.tag{
-display:inline-block;padding:5px 9px;border-radius:7px;
-background:#168cff22;color:var(--cyan);font-size:12px;margin:3px
+.resource-info{flex:1;min-width:180px}
+.pill{
+ display:inline-block;padding:5px 9px;border-radius:20px;
+ background:#1685ff20;color:var(--cyan);font-size:12px;margin:3px
 }
-.stats{
-display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px
+.empty{
+ text-align:center;padding:30px;color:var(--muted);
+ background:var(--panel);border:1px dashed var(--border);border-radius:15px
 }
-.stat{background:var(--card);padding:16px;border-radius:12px;text-align:center}
-.stat strong{display:block;color:var(--cyan);font-size:23px;margin-bottom:5px}
-.notice{color:var(--muted);line-height:1.8;font-size:13px}
-footer{text-align:center;color:var(--muted);padding:28px;line-height:2}
+.subject-card{cursor:pointer;transition:.2s}
+.subject-card:hover{transform:translateY(-4px);border-color:var(--blue)}
+footer{
+ border-top:1px solid var(--border);padding:25px 5%;
+ text-align:center;color:var(--muted);font-size:13px;line-height:2
+}
+iframe{width:100%;height:70vh;border:0;border-radius:14px;background:white}
 .hidden{display:none!important}
-#pdfViewer{width:100%;height:70vh;background:white;border:1px solid var(--border);border-radius:12px}
-.empty{padding:20px;text-align:center;color:var(--muted);line-height:1.8}
-.answer{display:block;width:100%;text-align:right;margin:8px 0;background:var(--card);border:1px solid var(--border)}
-.answer.correct{border:2px solid #20c997}
-.answer.wrong{border:2px solid #e05252}
-.progress{height:10px;background:var(--card);border-radius:20px;overflow:hidden}
-.progress div{height:100%;background:var(--cyan);width:0}
+@media(max-width:600px){
+ .hero{padding:25px 18px}
+ .resource{align-items:flex-start}
+}
 </style>
 </head>
 <body>
 
 <header>
-<div class="logo">DZ <span>STUDY</span></div>
-<div>
-<button class="secondary" onclick="toggleTheme()">◐ المظهر</button>
-<select id="language" style="width:auto" onchange="setLanguage(this.value)">
-<option value="ar">العربية</option>
-<option value="fr">Français</option>
-<option value="en">English</option>
-</select>
-</div>
+ <div class="header">
+  <div>
+   <div class="logo">DZ <span>STUDY</span></div>
+   <div class="tagline">منصتك التعليمية الجزائرية من الابتدائي إلى البكالوريا</div>
+  </div>
+  <div class="top-actions">
+   <button class="btn" onclick="toggleTheme()">☀️ / 🌙</button>
+   <button class="btn" onclick="setLanguage()">عربي / Français</button>
+  </div>
+ </div>
 </header>
 
-<section class="hero">
-<div class="tag">EDUCATION • KNOWLEDGE • FUTURE</div>
-<h1 data-i18n="hero">مستقبلك يبدأ <span>بالعلم</span></h1>
-<p data-i18n="intro">منصة تعليمية جزائرية للتعلم والمراجعة والتحضير للامتحانات والشهادات.</p>
+<nav>
+ <button class="btn" onclick="showPage('home')">الرئيسية</button>
+ <button class="btn" onclick="showPage('library')">المكتبة</button>
+ <button class="btn" onclick="showPage('subjects')">المواد</button>
+ <button class="btn" onclick="showPage('exams')">الشهادات</button>
+ <button class="btn" onclick="showPage('sources')">المصادر</button>
+ <button class="btn" onclick="showPage('favorites')">المفضلة</button>
+ <button class="btn" onclick="showPage('progress')">تقدمي</button>
+ <button class="btn" onclick="showPage('about')">حول المنصة</button>
+</nav>
+
+<main>
+
+<section id="home" class="page active">
+ <div class="hero">
+  <span class="pill">EDUCATION • ALGERIA</span>
+  <h1>مستقبلك الدراسي يبدأ هنا.</h1>
+  <p>منصة تعليمية تجمع الموارد والمراجعة والتمارين والاختبارات، وتساعد التلميذ الجزائري على تنظيم دراسته والاستعداد للامتحانات.</p>
+  <div class="hero-actions">
+   <button class="btn primary" onclick="showPage('library')">اكتشف المكتبة ←</button>
+   <button class="btn" onclick="showPage('exams')">فضاء الشهادات</button>
+  </div>
+ </div>
+
+ <div class="stats">
+  <div class="card stat"><strong>3</strong><span>أطوار تعليمية</span></div>
+  <div class="card stat"><strong>12</strong><span>سنة دراسية</span></div>
+  <div class="card stat"><strong>9</strong><span>أنواع من الموارد</span></div>
+  <div class="card stat"><strong>24/7</strong><span>إمكانية الوصول</span></div>
+ </div>
+
+ <h2 class="section-title">اختر طورك الدراسي</h2>
+ <div class="grid">
+  <div class="card"><h3>📘 التعليم الابتدائي</h3><p>من السنة الأولى إلى السنة الخامسة.</p><button class="btn primary" onclick="quickStage('primary')">الدخول</button></div>
+  <div class="card"><h3>📗 التعليم المتوسط</h3><p>من السنة الأولى إلى الرابعة متوسط والتحضير للـ BEM.</p><button class="btn primary" onclick="quickStage('middle')">الدخول</button></div>
+  <div class="card"><h3>📕 التعليم الثانوي</h3><p>من الأولى ثانوي إلى الثالثة ثانوي ومختلف الشعب.</p><button class="btn primary" onclick="quickStage('secondary')">الدخول</button></div>
+ </div>
+
+ <h2 class="section-title">ماذا تقدم المنصة؟</h2>
+ <div class="grid">
+  <div class="card"><h3>📚 مكتبة تعليمية</h3><p>تنظيم الكتب والدروس والملخصات والتمارين.</p></div>
+  <div class="card"><h3>📝 الاختبارات</h3><p>الفروض والاختبارات والمواضيع مع التصحيحات عند توفرها.</p></div>
+  <div class="card"><h3>🎓 الشهادات</h3><p>فضاء خاص للتحضير لشهادة التعليم المتوسط والبكالوريا.</p></div>
+  <div class="card"><h3>⭐ المفضلة</h3><p>حفظ الموارد المهمة للعودة إليها لاحقًا.</p></div>
+ </div>
 </section>
 
-<main class="container">
-
-<section class="panel">
-<h2 class="heading">📊 DZ STUDY</h2>
-<div class="stats">
-<div class="stat"><strong>3</strong>أطوار تعليمية</div>
-<div class="stat"><strong>12</strong>سنة دراسية</div>
-<div class="stat"><strong id="fileNumber">0</strong>ملفات مضافة</div>
-<div class="stat"><strong id="scoreNumber">0</strong>نقاط الاختبارات</div>
-</div>
+<section id="library" class="page">
+ <h2 class="section-title">📚 المكتبة التعليمية</h2>
+ <p class="muted">اختر المستوى والمادة ونوع المورد للعثور على المحتوى المتاح.</p>
+ <div class="filters">
+  <select id="stage" onchange="stageChanged()">
+   <option value="all">كل الأطوار</option>
+   <option value="primary">ابتدائي</option>
+   <option value="middle">متوسط</option>
+   <option value="secondary">ثانوي</option>
+  </select>
+  <select id="year" onchange="renderResources()"><option value="all">كل السنوات</option></select>
+  <select id="branch" onchange="renderResources()"><option value="all">كل الشعب</option></select>
+  <select id="subject" onchange="renderResources()"><option value="all">كل المواد</option></select>
+  <select id="term" onchange="renderResources()">
+   <option value="all">كل الفصول</option><option value="1">الفصل الأول</option>
+   <option value="2">الفصل الثاني</option><option value="3">الفصل الثالث</option>
+  </select>
+  <select id="type" onchange="renderResources()">
+   <option value="all">كل أنواع الموارد</option>
+   <option value="books">كتب مدرسية</option><option value="lessons">دروس</option>
+   <option value="summaries">ملخصات</option><option value="exercises">تمارين</option>
+   <option value="tests">فروض واختبارات</option><option value="solutions">تصحيحات وحلول</option>
+   <option value="bem">مواضيع BEM</option><option value="bac">مواضيع BAC</option>
+  </select>
+  <input id="search" placeholder="🔎 ابحث عن درس أو مادة..." oninput="renderResources()">
+ </div>
+ <div id="resourceList"></div>
 </section>
 
-<section class="panel">
-<h2 class="heading" data-i18n="stageTitle">🎓 اختر الطور الدراسي</h2>
-<div class="grid" id="stages">
-<div class="tile active" onclick="chooseStage('primary',this)">📚<br>الابتدائي</div>
-<div class="tile" onclick="chooseStage('middle',this)">🏫<br>المتوسط</div>
-<div class="tile" onclick="chooseStage('secondary',this)">🎓<br>الثانوي</div>
-</div>
+<section id="subjects" class="page">
+ <h2 class="section-title">📖 المواد الدراسية</h2>
+ <div class="filters">
+  <select id="subjectStage" onchange="renderSubjects()">
+   <option value="primary">ابتدائي</option><option value="middle">متوسط</option>
+   <option value="secondary">ثانوي</option>
+  </select>
+  <select id="subjectYear" onchange="renderSubjects()"></select>
+  <select id="subjectBranch" onchange="renderSubjects()"></select>
+ </div>
+ <div id="subjectList" class="grid"></div>
 </section>
 
-<section class="panel">
-<h2 class="heading">🔎 المستوى والمادة</h2>
-<div class="filters">
-<select id="year" onchange="renderAll()"></select>
-<select id="branch" onchange="renderAll()"></select>
-<select id="subject" onchange="renderAll()"></select>
-<select id="term" onchange="renderAll()">
-<option value="all">كل الفصول</option>
-<option value="1">الفصل الأول</option>
-<option value="2">الفصل الثاني</option>
-<option value="3">الفصل الثالث</option>
-</select>
-<select id="type" onchange="renderAll()">
-<option value="all">جميع الموارد</option>
-<option value="books">الكتب</option>
-<option value="lessons">الدروس</option>
-<option value="exams">الفروض والاختبارات</option>
-<option value="exercises">التمارين</option>
-<option value="summaries">الملخصات</option>
-<option value="official">مواضيع الشهادات</option>
-</select>
-</div>
-<input id="search" placeholder="ابحث عن درس أو مادة..." oninput="renderAll()">
+<section id="exams" class="page">
+ <h2 class="section-title">🎓 فضاء الشهادات</h2>
+ <div class="grid">
+  <div class="card">
+   <h3>شهادة التعليم المتوسط BEM</h3>
+   <p>فضاء مخصص لمراجعة المواد والبحث عن مواضيع السنوات السابقة.</p>
+   <button class="btn primary" onclick="external('https://www.examdz.com/')">مواضيع ومراجعة</button>
+  </div>
+  <div class="card">
+   <h3>شهادة البكالوريا BAC</h3>
+   <p>موارد للتحضير للبكالوريا ومراجعة مختلف الشعب.</p>
+   <button class="btn primary" onclick="external('https://www.examdz.com/')">مواضيع ومراجعة</button>
+  </div>
+ </div>
+ <div class="card">
+  <h3>تنبيه مهم</h3>
+  <p>المواضيع والتصحيحات المتاحة عبر الروابط الخارجية تتبع المواقع الناشرة لها. تحقق من السنة والشعبة قبل الاعتماد عليها.</p>
+ </div>
 </section>
 
-<section class="panel">
-<h2 class="heading">📚 المكتبة التعليمية</h2>
-<p class="notice">اختر نوع المورد ثم تصفح الملفات التي تمت إضافتها.</p>
-<div class="grid">
-<div class="tile" onclick="setType('books')">📚 الكتب</div>
-<div class="tile" onclick="setType('lessons')">📖 الدروس</div>
-<div class="tile" onclick="setType('exams')">📝 الفروض والاختبارات</div>
-<div class="tile" onclick="setType('exercises')">✏️ التمارين</div>
-<div class="tile" onclick="setType('summaries')">📑 الملخصات</div>
-<div class="tile" onclick="setType('official')">🏆 الشهادات</div>
-</div>
-<p id="resourceCount" class="notice"></p>
-<div id="results"></div>
+<section id="sources" class="page">
+ <h2 class="section-title">🌐 مصادر تعليمية</h2>
+ <p class="muted">روابط لمؤسسات ومواقع تعليمية. تختلف طبيعة كل مصدر، وليست جميعها جهات رسمية.</p>
+ <div id="sourceList" class="grid"></div>
 </section>
 
-<section class="panel">
-<h2 class="heading">⭐ مواردي المفضلة</h2>
-<div id="favorites"></div>
+<section id="favorites" class="page">
+ <h2 class="section-title">⭐ مواردي المفضلة</h2>
+ <div id="favoriteList"></div>
 </section>
 
-<section class="panel">
-<h2 class="heading">📖 قارئ PDF</h2>
-<p id="readerMessage" class="notice">اختر ملفًا لقراءته.</p>
-<iframe id="pdfViewer" class="hidden" title="قارئ PDF"></iframe>
-<div id="readerActions"></div>
+<section id="progress" class="page">
+ <h2 class="section-title">📊 تقدمي الدراسي</h2>
+ <div class="stats">
+  <div class="card stat"><strong id="favCount">0</strong><span>الموارد المفضلة</span></div>
+  <div class="card stat"><strong id="viewCount">0</strong><span>الموارد التي فتحتها</span></div>
+ </div>
+ <div class="card">
+  <h3>بياناتك محفوظة على هذا الجهاز</h3>
+  <p>المفضلة وسجل المشاهدة يحفظان محليًا في المتصفح. لا توجد مزامنة بين الأجهزة في هذه النسخة.</p>
+  <button class="btn" onclick="clearProgress()">مسح سجل التقدم</button>
+ </div>
 </section>
 
-<section class="panel">
-<h2 class="heading">🧠 الاختبارات التفاعلية</h2>
-<p class="notice">اختبر معلوماتك واحصل على نتيجتك مباشرة.</p>
-<div class="filters">
-<select id="quizSubject">
-<option>الرياضيات</option>
-<option>اللغة العربية</option>
-<option>العلوم الطبيعية</option>
-<option>العلوم الفيزيائية</option>
-<option>التاريخ والجغرافيا</option>
-<option>اللغة الفرنسية</option>
-<option>اللغة الإنجليزية</option>
-</select>
-<button onclick="startQuiz()">ابدأ الاختبار</button>
-</div>
-<div id="quizArea"></div>
+<section id="reader" class="page">
+ <h2 class="section-title" id="readerTitle">قارئ الملفات</h2>
+ <div class="card"><iframe id="pdfFrame" title="قارئ PDF"></iframe></div>
+ <button class="btn" onclick="showPage('library')">العودة إلى المكتبة</button>
 </section>
 
-<section class="panel">
-<h2 class="heading">📈 تقدمي الدراسي</h2>
-<p class="notice">تُحفظ نتائج الاختبارات على هذا الجهاز.</p>
-<div class="stats">
-<div class="stat"><strong id="quizDone">0</strong>اختبارات مكتملة</div>
-<div class="stat"><strong id="bestScore">0</strong>أفضل نتيجة</div>
-</div>
-<div class="progress"><div id="progressBar"></div></div>
-<p id="progressText" class="notice"></p>
-</section>
-
-<section class="panel">
-<h2 class="heading">🏆 فضاء الشهادات</h2>
-<div class="grid">
-<div class="tile" onclick="certificate('BEM')">🎓<br>شهادة التعليم المتوسط</div>
-<div class="tile" onclick="certificate('BAC')">🏅<br>شهادة البكالوريا</div>
-</div>
-<div id="certificateInfo"></div>
-</section>
-
-<section class="panel">
-<h2 class="heading">🌐 المصادر التعليمية</h2>
-<div id="sources"></div>
-</section>
-
-<section class="panel">
-<h2 class="heading">👤 حساب التلميذ</h2>
-<p class="notice">هذه النسخة تحفظ بيانات التلميذ محليًا على الجهاز. لا تستخدم كلمة مرور حقيقية أو حساسة هنا. الحسابات الآمنة والمزامنة تحتاج قاعدة بيانات خارجية.</p>
-<input id="studentName" placeholder="اسم التلميذ">
-<button onclick="saveProfile()">حفظ الاسم</button>
-<p id="profileMessage" class="notice"></p>
-</section>
-
-<section class="panel">
-<h2 class="heading">⚙️ حالة المنصة</h2>
-<p class="notice">
-هذه نسخة واجهة أمامية مستقلة. لم يتم ربط قاعدة بيانات أو نظام تسجيل دخول آمن بعد.
-المحتوى التعليمي يظهر عند إضافة ملفات وروابط موثوقة إلى المكتبة.
-</p>
-</section>
-
-<section class="panel">
-<h2 class="heading">ℹ️ حول DZ STUDY</h2>
-<p class="notice">منصة تعليمية مستقلة تهدف إلى تسهيل الوصول إلى الموارد التعليمية الجزائرية. لا تمثل وزارة التربية الوطنية ولا تدعي اعتمادها الرسمي.</p>
+<section id="about" class="page">
+ <h2 class="section-title">عن DZ STUDY</h2>
+ <div class="card">
+  <h3>رؤيتنا</h3>
+  <p>DZ STUDY منصة تعليمية تهدف إلى تسهيل الوصول إلى الموارد الدراسية وتنظيم المراجعة للتلاميذ في الجزائر، من التعليم الابتدائي إلى مرحلة البكالوريا.</p>
+  <h3>مطابقة المنهاج</h3>
+  <p>تم تنظيم الأقسام وفق الأطوار والسنوات والشعب المعروفة في النظام التعليمي الجزائري. لا تعني هذه البنية وحدها أن كل مادة أو مورد قد تمت مراجعته واعتماده رسميًا. يجب تدقيق المحتوى وفق المناهج والوثائق الرسمية المنشورة من وزارة التربية الوطنية.</p>
+  <h3>الخصوصية</h3>
+  <p>هذه النسخة لا تطلب بيانات شخصية ولا تنشئ حسابات. تحفظ بعض التفضيلات محليًا في متصفح الجهاز.</p>
+ </div>
 </section>
 
 </main>
 
 <footer>
-<strong>DZ STUDY</strong><br>
-التعليم طريق النجاح والمستقبل.<br>
-© 2026 DZ STUDY
+ <strong>DZ STUDY</strong><br>
+ منصة تعليمية جزائرية مستقلة للمراجعة والتعلم.<br>
+ لا تمثل وزارة التربية الوطنية ولا تدّعي اعتمادًا رسميًا منها.
 </footer>
 
 <script>
-const years={
-primary:["الأولى ابتدائي","الثانية ابتدائي","الثالثة ابتدائي","الرابعة ابتدائي","الخامسة ابتدائي"],
-middle:["الأولى متوسط","الثانية متوسط","الثالثة متوسط","الرابعة متوسط"],
-secondary:["الأولى ثانوي","الثانية ثانوي","الثالثة ثانوي"]
+const YEARS={
+ primary:["الأولى ابتدائي","الثانية ابتدائي","الثالثة ابتدائي","الرابعة ابتدائي","الخامسة ابتدائي"],
+ middle:["الأولى متوسط","الثانية متوسط","الثالثة متوسط","الرابعة متوسط"],
+ secondary:["الأولى ثانوي","الثانية ثانوي","الثالثة ثانوي"]
 };
-
-const subjects={
-primary:["اللغة العربية","الرياضيات","الفرنسية","الإنجليزية","التربية الإسلامية","التربية العلمية","التاريخ والجغرافيا"],
-middle:["اللغة العربية","الرياضيات","الفرنسية","الإنجليزية","العلوم الطبيعية","العلوم الفيزيائية","التاريخ والجغرافيا","التربية الإسلامية","التربية المدنية","الإعلام الآلي"],
-secondary:["اللغة العربية","الرياضيات","الفرنسية","الإنجليزية","العلوم الطبيعية","العلوم الفيزيائية","التاريخ والجغرافيا","التربية الإسلامية","الإعلام الآلي","التكنولوجيا","الفلسفة"]
+const BRANCHES={
+ primary:["عام"],
+ middle:["عام"],
+ secondary:["جذع مشترك علوم وتكنولوجيا","جذع مشترك آداب","علوم تجريبية","رياضيات","تقني رياضي","تسيير واقتصاد","آداب وفلسفة","لغات أجنبية"]
 };
-
-const branches=[
-"جذع مشترك علوم وتكنولوجيا","جذع مشترك آداب",
-"علوم تجريبية","رياضيات","تقني رياضي",
-"تسيير واقتصاد","آداب وفلسفة","لغات أجنبية"
+const SUBJECTS={
+ primary:["اللغة العربية","الرياضيات","اللغة الفرنسية","التربية الإسلامية","التربية العلمية","التربية المدنية","التاريخ والجغرافيا","اللغة الإنجليزية"],
+ middle:["اللغة العربية","الرياضيات","اللغة الفرنسية","اللغة الإنجليزية","العلوم الطبيعية","العلوم الفيزيائية","التربية الإسلامية","التاريخ والجغرافيا","التربية المدنية","الإعلام الآلي","التربية التشكيلية","التربية الموسيقية"],
+ secondary:["اللغة العربية","الرياضيات","اللغة الفرنسية","اللغة الإنجليزية","العلوم الطبيعية","العلوم الفيزيائية","العلوم الإسلامية","التاريخ والجغرافيا","الفلسفة","الإعلام الآلي","التكنولوجيا","الاقتصاد والمناجمنت","القانون"]
+};
+const SOURCES=[
+ {name:"وزارة التربية الوطنية",kind:"رسمي",url:"https://www.education.gov.dz/",desc:"الموقع الرسمي لوزارة التربية الوطنية الجزائرية."},
+ {name:"الديوان الوطني للمطبوعات المدرسية ONPS",kind:"رسمي",url:"https://www.onps.dz/",desc:"الكتب والمطبوعات المدرسية."},
+ {name:"الديوان الوطني للتعليم والتكوين عن بعد ONEFD",kind:"رسمي",url:"https://www.onefd.edu.dz/",desc:"خدمات التعليم والتكوين عن بعد."},
+ {name:"ExamDZ",kind:"مستقل",url:"https://www.examdz.com/",desc:"مواضيع واختبارات تعليمية."},
+ {name:"TwentyDZ",kind:"مستقل",url:"https://twentydz.com/library/",desc:"مكتبة موارد تعليمية."},
+ {name:"Raji3DZ",kind:"مستقل",url:"https://raji3dz.com/plan-du-site/",desc:"محتوى وموارد تعليمية."}
 ];
+let RESOURCES=[];
+let favorites=JSON.parse(localStorage.getItem("dz_favs")||"[]");
+let viewed=JSON.parse(localStorage.getItem("dz_views")||"[]");
 
-/*
-أضف ملفاتك الحقيقية هنا.
-ارفع PDF إلى مجلد files في GitHub ثم أضف بياناته.
-
-{
- title:"درس الرياضيات",
- stage:"primary",
- year:"الأولى ابتدائي",
- branch:"",
- subject:"الرياضيات",
- term:"1",
- type:"lessons",
- file:"files/math.pdf"
+function showPage(id){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ if(id==="favorites")renderFavorites();
+ if(id==="progress")updateProgress();
+ if(id==="subjects")renderSubjects();
+ window.scrollTo({top:0,behavior:"smooth"});
 }
-*/
+function toggleTheme(){document.body.classList.toggle("light");localStorage.setItem("dz_theme",document.body.classList.contains("light")?"light":"dark")}
+if(localStorage.getItem("dz_theme")==="light")document.body.classList.add("light");
 
-const pdfFiles=[];
-
-const resources=[
-{title:"الكتب المدرسية الرسمية",type:"books",source:"الديوان الوطني للمطبوعات المدرسية",url:"https://www.onps.dz/",official:true},
-{title:"عناوين الكتب المدرسية",type:"books",source:"وزارة التربية الوطنية",url:"https://www.education.gov.dz/",official:true},
-{title:"بنك الفروض والاختبارات",type:"exams",source:"ExamDZ",url:"https://www.examdz.com/",official:false},
-{title:"المكتبة التعليمية",type:"lessons",source:"TwentyDZ",url:"https://twentydz.com/library/",official:false},
-{title:"الموارد التعليمية",type:"lessons",source:"Raji3DZ",url:"https://raji3dz.com/plan-du-site/",official:false},
-{title:"التعليم والتكوين عن بعد",type:"lessons",source:"ONEFD",url:"https://www.onefd.edu.dz/",official:true}
-];
-
-const sourceList=[
-["وزارة التربية الوطنية","الموقع الرسمي","https://www.education.gov.dz/",true],
-["الديوان الوطني للمطبوعات المدرسية","الكتب المدرسية","https://www.onps.dz/",true],
-["ExamDZ","موقع موارد مستقل","https://www.examdz.com/",false],
-["TwentyDZ","مكتبة مستقلة","https://twentydz.com/library/",false],
-["Raji3DZ","موارد تعليمية مستقلة","https://raji3dz.com/plan-du-site/",false],
-["ONEFD","التعليم عن بعد","https://www.onefd.edu.dz/",true]
-];
-
-let stage="primary";
-let quizQuestions=[];
-let questionIndex=0;
-let quizScore=0;
-let quizFinished=false;
-
-const translations={
-ar:{
-hero:'مستقبلك يبدأ <span>بالعلم</span>',
-intro:"منصة تعليمية جزائرية للتعلم والمراجعة والتحضير للامتحانات والشهادات.",
-stageTitle:"🎓 اختر الطور الدراسي"
-},
-fr:{
-hero:'Ton avenir commence avec <span>le savoir</span>',
-intro:"Une plateforme éducative pour apprendre et préparer les examens.",
-stageTitle:"🎓 Choisissez le cycle scolaire"
-},
-en:{
-hero:'Your future begins with <span>knowledge</span>',
-intro:"An educational platform for learning and exam preparation.",
-stageTitle:"🎓 Choose your school level"
+function stageChanged(){
+ let s=document.getElementById("stage").value;
+ fillSelect("year",s==="all"?[]:YEARS[s],"كل السنوات");
+ fillSelect("branch",s==="secondary"?BRANCHES.secondary:[],"كل الشعب");
+ fillSelect("subject",s==="all"?[]:SUBJECTS[s],"كل المواد");
+ renderResources();
 }
-};
-
-function fill(id,values){
-const s=document.getElementById(id);
-s.innerHTML='<option value="all">الكل</option>';
-values.forEach(v=>{
-const o=document.createElement("option");
-o.value=v;o.textContent=v;s.appendChild(o);
-});
+function fillSelect(id,items,first){
+ let el=document.getElementById(id);
+ el.innerHTML=`<option value="all">${first}</option>`;
+ items.forEach(x=>el.add(new Option(x,x)));
 }
-
-function chooseStage(v,el){
-stage=v;
-document.querySelectorAll("#stages .tile").forEach(x=>x.classList.remove("active"));
-el.classList.add("active");
-fill("year",years[v]);
-fill("subject",subjects[v]);
-fill("branch",v==="secondary"?branches:[]);
-document.getElementById("term").value="all";
-renderAll();
-}
-
-function setType(type){
-document.getElementById("type").value=type;
-renderAll();
-document.getElementById("results").scrollIntoView({behavior:"smooth"});
-}
-
-function getFilters(){
-return{
-year:document.getElementById("year").value,
-branch:document.getElementById("branch").value,
-subject:document.getElementById("subject").value,
-term:document.getElementById("term").value,
-type:document.getElementById("type").value,
-q:document.getElementById("search").value.toLowerCase().trim()
-};
-}
-
-function renderAll(){
-renderResources();
-renderPDFs();
-}
+function quickStage(s){showPage("library");document.getElementById("stage").value=s;stageChanged()}
 
 function renderResources(){
-const f=getFilters();
-const list=resources.filter(r=>
-(f.type==="all"||r.type===f.type)&&
-(!f.q||(r.title+" "+r.source).toLowerCase().includes(f.q))
-);
-document.getElementById("resourceCount").textContent=
-"المصادر الخارجية المتاحة: "+list.length;
-const box=document.getElementById("results");
-box.innerHTML="";
-if(!list.length){
-box.innerHTML='<div class="empty">لا توجد نتائج.</div>';
-return;
+ let list=document.getElementById("resourceList");
+ let stage=document.getElementById("stage").value;
+ let year=document.getElementById("year").value;
+ let branch=document.getElementById("branch").value;
+ let subject=document.getElementById("subject").value;
+ let term=document.getElementById("term").value;
+ let type=document.getElementById("type").value;
+ let q=document.getElementById("search").value.trim().toLowerCase();
+ let results=RESOURCES.filter(r=>
+ (stage==="all"||r.stage===stage)&&
+ (year==="all"||r.year===year)&&
+ (branch==="all"||r.branch===branch)&&
+ (subject==="all"||r.subject===subject)&&
+ (term==="all"||r.term===term)&&
+ (type==="all"||r.type===type)&&
+ (!q||(r.title+" "+r.subject+" "+r.description).toLowerCase().includes(q))
+ );
+ if(!results.length){
+ list.innerHTML='<div class="empty">📚 لا توجد ملفات مضافة في هذه الفئة حاليًا.<br>يمكنك الاستفادة من المصادر التعليمية الموجودة في قسم «المصادر».<br><br>ستظهر ملفاتك هنا بعد إضافتها إلى مكتبة المنصة.</div>';
+ return;
+ }
+ list.innerHTML=results.map((r,i)=>`
+ <div class="card resource">
+  <div class="resource-info">
+   <h3>${escapeHTML(r.title)}</h3>
+   <span class="pill">${escapeHTML(r.year)}</span>
+   <span class="pill">${escapeHTML(r.subject)}</span>
+   <p>${escapeHTML(r.description||"مورد تعليمي")}</p>
+  </div>
+  <div>
+   <button class="btn primary" onclick="openResource(${RESOURCES.indexOf(r)})">فتح</button>
+   <button class="btn" onclick="favoriteResource(${RESOURCES.indexOf(r)})">☆</button>
+  </div>
+ </div>`).join("");
 }
-list.forEach(r=>{
-const d=document.createElement("div");
-d.className="resource";
-const h=document.createElement("h3");h.textContent=r.title;
-const p=document.createElement("p");p.textContent="المصدر: "+r.source;
-const tag=document.createElement("span");
-tag.className="tag";tag.textContent=r.official?"مصدر رسمي":"مصدر مستقل";
-const a=document.createElement("a");
-a.href=r.url;a.target="_blank";a.rel="noopener noreferrer";
-a.textContent="زيارة المصدر ↗";
-const fav=document.createElement("button");
-fav.className="secondary";fav.textContent="☆ إضافة للمفضلة";
-fav.onclick=()=>toggleFavorite(r.title,r.url);
-d.append(h,p,tag,document.createElement("br"),a,fav);
-box.append(d);
-});
+function escapeHTML(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function openResource(i){
+ let r=RESOURCES[i];if(!r)return;
+ viewed.push(r.title);localStorage.setItem("dz_views",JSON.stringify(viewed));
+ if(r.url){window.open(r.url,"_blank");return}
+ if(r.file){
+ document.getElementById("readerTitle").textContent=r.title;
+ document.getElementById("pdfFrame").src=r.file;
+ showPage("reader");
+ }else alert("لم يتم تحديد ملف لهذا المورد.");
 }
-
-function renderPDFs(){
-const f=getFilters();
-const list=pdfFiles.filter(r=>
-(!r.stage||r.stage===stage)&&
-(f.year==="all"||r.year===f.year)&&
-(f.branch==="all"||!r.branch||r.branch===f.branch)&&
-(f.subject==="all"||r.subject===f.subject)&&
-(f.term==="all"||r.term===f.term)&&
-(f.type==="all"||r.type===f.type)&&
-(!f.q||(r.title+" "+(r.subject||"")).toLowerCase().includes(f.q))
-);
-document.getElementById("fileNumber").textContent=pdfFiles.length;
-let box=document.getElementById("pdfResults");
-if(!box){
-box=document.createElement("div");
-box.id="pdfResults";
-document.getElementById("results").after(box);
+function favoriteResource(i){
+ let r=RESOURCES[i];if(!r)return;
+ let key=r.title+"|"+r.file;
+ if(favorites.some(x=>x.key===key)){favorites=favorites.filter(x=>x.key!==key)}
+ else favorites.push({key,title:r.title,file:r.file,url:r.url});
+ localStorage.setItem("dz_favs",JSON.stringify(favorites));
+ renderResources();updateProgress();
 }
-box.innerHTML="";
-list.forEach(r=>{
-const d=document.createElement("div");d.className="resource";
-const h=document.createElement("h3");h.textContent="📄 "+r.title;
-const p=document.createElement("p");
-p.textContent=[r.year,r.subject,r.term?"الفصل "+r.term:"",r.branch].filter(Boolean).join(" | ");
-const b=document.createElement("button");b.textContent="📖 اقرأ";
-b.onclick=()=>openPDF(r.file);
-const fav=document.createElement("button");fav.className="secondary";fav.textContent="☆ المفضلة";
-fav.onclick=()=>toggleFavorite(r.title,r.file);
-d.append(h,p,b,fav);
-box.append(d);
-});
-}
-
-function openPDF(file){
-if(!file){alert("لم يتم تحديد ملف.");return;}
-const viewer=document.getElementById("pdfViewer");
-viewer.src=file;viewer.classList.remove("hidden");
-document.getElementById("readerMessage").textContent="الملف مفتوح داخل القارئ.";
-const actions=document.getElementById("readerActions");
-actions.innerHTML="";
-const a=document.createElement("a");
-a.href=file;a.target="_blank";a.rel="noopener noreferrer";
-a.className="btn";a.textContent="فتح في صفحة مستقلة";
-const b=document.createElement("a");
-b.href=file;b.download="";b.className="btn";b.textContent="تحميل PDF";
-actions.append(a,b);
-document.getElementById("readerPanel").scrollIntoView({behavior:"smooth"});
-}
-
-function getFavorites(){
-try{return JSON.parse(localStorage.getItem("dz-favorites")||"[]");}
-catch(e){return [];}
-}
-
-function toggleFavorite(title,url){
-let list=getFavorites();
-const exists=list.some(x=>x.title===title&&x.url===url);
-list=exists?list.filter(x=>!(x.title===title&&x.url===url)):[...list,{title,url}];
-localStorage.setItem("dz-favorites",JSON.stringify(list));
-renderFavorites();
-}
-
 function renderFavorites(){
-const box=document.getElementById("favorites");
-box.innerHTML="";
-const list=getFavorites();
-if(!list.length){box.innerHTML='<div class="empty">لم تضف موارد إلى المفضلة بعد.</div>';return;}
-list.forEach(x=>{
-const d=document.createElement("div");d.className="resource";
-const h=document.createElement("h3");h.textContent=x.title;
-const a=document.createElement("a");a.href=x.url;a.target="_blank";a.rel="noopener noreferrer";a.textContent="فتح المورد";
-const b=document.createElement("button");b.className="secondary";b.textContent="حذف";
-b.onclick=()=>toggleFavorite(x.title,x.url);
-d.append(h,a,b);box.append(d);
-});
+ let el=document.getElementById("favoriteList");
+ if(!favorites.length){el.innerHTML='<div class="empty">لم تضف أي مورد إلى المفضلة بعد.</div>';return}
+ el.innerHTML=favorites.map((r,i)=>`<div class="card resource"><div><h3>${escapeHTML(r.title)}</h3></div><div><button class="btn primary" onclick="favoriteOpen(${i})">فتح</button><button class="btn" onclick="removeFavorite(${i})">حذف</button></div></div>`).join("");
 }
-
-function certificate(type){
-const box=document.getElementById("certificateInfo");
-box.innerHTML="";
-const h=document.createElement("h3");
-h.textContent=type==="BEM"?"شهادة التعليم المتوسط":"شهادة البكالوريا";
-const p=document.createElement("p");p.className="notice";
-p.textContent="اختر موارد المراجعة والمواضيع السابقة من المكتبة والمصادر التعليمية.";
-const a=document.createElement("a");
-a.href="https://www.education.gov.dz/";a.target="_blank";
-a.rel="noopener noreferrer";a.textContent="وزارة التربية الوطنية ↗";
-box.append(h,p,a);
+function favoriteOpen(i){
+ let r=favorites[i];if(r.url)window.open(r.url,"_blank");
+ else if(r.file){document.getElementById("readerTitle").textContent=r.title;document.getElementById("pdfFrame").src=r.file;showPage("reader")}
 }
-
-/* بنك أسئلة تجريبي: أضف أسئلة موثوقة ومراجعة لكل مستوى ومادة */
-const quizBank={
-"الرياضيات":[
-{q:"ما ناتج 7 × 8؟",a:["54","56","64","48"],correct:1},
-{q:"ما ناتج 100 ÷ 4؟",a:["20","25","40","50"],correct:1},
-{q:"كم يساوي مربع العدد 5؟",a:["10","15","20","25"],correct:3}
-],
-"اللغة العربية":[
-{q:"ما ضد كلمة الصدق؟",a:["الأمانة","الكذب","الإخلاص","الوفاء"],correct:1},
-{q:"ما نوع كلمة يكتب؟",a:["اسم","فعل","حرف","صفة"],correct:1}
-],
-"العلوم الطبيعية":[
-{q:"ما العضو المسؤول عن ضخ الدم؟",a:["الرئة","القلب","الكبد","المعدة"],correct:1}
-],
-"العلوم الفيزيائية":[
-{q:"ما وحدة قياس شدة التيار الكهربائي؟",a:["الفولت","الأمبير","المتر","الغرام"],correct:1}
-],
-"التاريخ والجغرافيا":[
-{q:"ما عاصمة الجزائر؟",a:["وهران","قسنطينة","الجزائر","عنابة"],correct:2}
-],
-"اللغة الفرنسية":[
-{q:"Comment dit-on «كتاب» en français ?",a:["Une table","Un livre","Une maison","Une école"],correct:1}
-],
-"اللغة الإنجليزية":[
-{q:"What is the plural of child?",a:["Childs","Children","Childes","Child"],correct:1}
-]
-};
-
-function startQuiz(){
-const subject=document.getElementById("quizSubject").value;
-quizQuestions=quizBank[subject]||[];
-questionIndex=0;quizScore=0;quizFinished=false;
-showQuestion();
+function removeFavorite(i){favorites.splice(i,1);localStorage.setItem("dz_favs",JSON.stringify(favorites));renderFavorites();updateProgress()}
+function updateProgress(){
+ document.getElementById("favCount").textContent=favorites.length;
+ document.getElementById("viewCount").textContent=viewed.length;
 }
-
-function showQuestion(){
-const box=document.getElementById("quizArea");
-box.innerHTML="";
-if(questionIndex>=quizQuestions.length){finishQuiz();return;}
-const q=quizQuestions[questionIndex];
-const h=document.createElement("h3");
-h.textContent="السؤال "+(questionIndex+1)+" من "+quizQuestions.length+": "+q.q;
-box.append(h);
-q.a.forEach((answer,index)=>{
-const b=document.createElement("button");
-b.className="answer";b.textContent=answer;
-b.onclick=()=>{
-if(quizFinished)return;
-quizFinished=true;
-if(index===q.correct){quizScore++;b.classList.add("correct");}
-else{
-b.classList.add("wrong");
-box.querySelectorAll("button")[q.correct].classList.add("correct");
+function clearProgress(){
+ if(confirm("هل تريد مسح سجل المشاهدة؟")){
+ viewed=[];localStorage.setItem("dz_views","[]");updateProgress();
+ }
 }
-const next=document.createElement("button");
-next.textContent=questionIndex===quizQuestions.length-1?"عرض النتيجة":"السؤال التالي";
-next.onclick=()=>{questionIndex++;quizFinished=false;showQuestion();};
-box.append(next);
-};
-box.append(b);
-});
+function external(url){window.open(url,"_blank")}
+function renderSources(){
+ document.getElementById("sourceList").innerHTML=SOURCES.map(s=>`
+ <div class="card">
+ <span class="pill">${s.kind}</span><h3>${s.name}</h3>
+ <p>${s.desc}</p><button class="btn primary" onclick="external('${s.url}')">زيارة الموقع ↗</button>
+ </div>`).join("");
 }
-
-function finishQuiz(){
-const total=quizQuestions.length;
-const old=JSON.parse(lo
+function renderSubjects(){
+ let stage=document.getElementById("subjectStage").value;
+ fillSelect("subjectYear",YEARS[stage],"اختر السنة");
+ fillSelect("subjectBranch",BRANCHES[stage],"اختر الشعبة");
+ let year=document.getElementById("subjectYear").value;
+ let branch=document.getElementById("subjectBranch").value;
+ let subjects=SUBJECTS[stage]||[];
+ document.getElementById("subjectList").innerHTML=subjects.map(s=>`
+ <div class="card subject-card">
+ <h3>📘 ${s}</h3><p>${year==="all"?"جميع السنوات":year}</p>
+ <button class="btn" onclick="subjectSearch('${s}')">عرض الموارد</button>
+ </div>`).join("");
+}
+function subjectSearch(s){
+ showPage("library");
+ document.getElementById("subject").value=s;
+ renderResources();
+}
+let lang=0;
+function setLanguage(){
+ lang=1-lang;
+ alert(lang?"La traduction complète sera disponible dans une prochaine version.":"تم اختيار العربية. الترجمة الكاملة تحتاج استكمال ملفات اللغة.");
+}
+renderSources();
+stageChanged();
+renderSubjects();
+updateProgress();
+</script>
+</body>
+</html>
