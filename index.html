@@ -18,18 +18,16 @@ body.light{
 --text:#14233d;--muted:#5d708a;--border:#cad8eb
 }
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
-margin:0;
-background:radial-gradient(circle at top,#123b6b,var(--bg) 65%);
-color:var(--text);
-font-family:Arial,Tahoma,sans-serif
+margin:0;background:radial-gradient(circle at top,#123b6b,var(--bg) 65%);
+color:var(--text);font-family:Arial,Tahoma,sans-serif
 }
 button,input,select{font:inherit}
 header{
-position:sticky;top:0;z-index:10;
-background:var(--bg);border-bottom:1px solid var(--border);
-padding:15px 5%;display:flex;
-justify-content:space-between;align-items:center;gap:10px
+position:sticky;top:0;z-index:10;background:var(--bg);
+border-bottom:1px solid var(--border);padding:15px 5%;
+display:flex;justify-content:space-between;align-items:center;gap:10px
 }
 .logo{font-size:25px;font-weight:900;color:var(--cyan)}
 .logo span{color:var(--text)}
@@ -37,9 +35,7 @@ button{
 border:0;border-radius:10px;background:var(--blue);
 color:white;padding:11px 15px;cursor:pointer
 }
-button.secondary{
-background:var(--card);border:1px solid var(--border)
-}
+button.secondary{background:var(--card);border:1px solid var(--border)}
 .hero{text-align:center;padding:48px 15px 30px}
 .hero h1{font-size:clamp(30px,6vw,48px);margin:12px}
 .hero h1 span{color:var(--cyan)}
@@ -104,8 +100,7 @@ border-radius:9px;background:var(--blue);
 color:white!important;text-decoration:none
 }
 .empty{
-padding:20px;text-align:center;color:var(--muted);
-line-height:1.8
+padding:20px;text-align:center;color:var(--muted);line-height:1.8
 }
 </style>
 </head>
@@ -160,18 +155,18 @@ line-height:1.8
 <section class="panel">
 <h2 class="heading">🔎 تحديد المستوى والمادة</h2>
 <div class="filters">
-<select id="year" onchange="render()"></select>
-<select id="branch" onchange="render()"></select>
-<select id="subject" onchange="render()"></select>
+<select id="year" onchange="render();renderPDFs()"></select>
+<select id="branch" onchange="renderPDFs()"></select>
+<select id="subject" onchange="renderPDFs()"></select>
 
-<select id="term" onchange="render()">
+<select id="term" onchange="renderPDFs()">
 <option value="all">كل الفصول</option>
 <option value="1">الفصل الأول</option>
 <option value="2">الفصل الثاني</option>
 <option value="3">الفصل الثالث</option>
 </select>
 
-<select id="type" onchange="render()">
+<select id="type" onchange="renderPDFs()">
 <option value="all">جميع الموارد</option>
 <option value="books">الكتب</option>
 <option value="lessons">الدروس</option>
@@ -183,7 +178,7 @@ line-height:1.8
 </div>
 
 <input id="search" placeholder="ابحث عن مورد أو مادة..."
-oninput="render()" style="margin-top:12px">
+oninput="render();renderPDFs()" style="margin-top:12px">
 </section>
 
 <section class="panel">
@@ -201,13 +196,13 @@ oninput="render()" style="margin-top:12px">
 <section class="panel">
 <h2 class="heading">📖 مكتبة ملفات PDF</h2>
 <p class="notice">
-هنا تظهر ملفات PDF التي تتم إضافتها إلى مكتبة المنصة.
-يمكنك البحث عنها وقراءتها وتحميلها مباشرة.
+تظهر هنا ملفات PDF التي تضيفها إلى مكتبة المنصة.
+يمكنك تصفحها وقراءتها وتحميلها.
 </p>
 
 <div class="filters">
 <select id="pdfType" onchange="renderPDFs()">
-<option value="all">كل أنواع الملفات</option>
+<option value="all">استخدام نوع المورد المحدد أعلاه</option>
 <option value="books">الكتب</option>
 <option value="lessons">الدروس</option>
 <option value="exams">الفروض والاختبارات</option>
@@ -226,9 +221,7 @@ oninput="renderPDFs()">
 
 <section class="panel" id="readerPanel">
 <h2 class="heading">📚 قارئ PDF الداخلي</h2>
-<p class="notice" id="readerMessage">
-اختر ملفًا من المكتبة لقراءته هنا.
-</p>
+<p class="notice" id="readerMessage">اختر ملفًا من المكتبة لقراءته هنا.</p>
 <iframe id="pdfViewer" class="hidden" title="قارئ PDF"></iframe>
 <div id="readerActions"></div>
 </section>
@@ -247,7 +240,7 @@ oninput="renderPDFs()">
 </section>
 
 <section class="panel">
-<h2 class="heading">📚 نتائج البحث والمكتبة</h2>
+<h2 class="heading">📚 المصادر التعليمية الخارجية</h2>
 <p id="count" class="notice"></p>
 <div id="results"></div>
 </section>
@@ -275,17 +268,23 @@ DZ STUDY مشروع تعليمي مستقل يهدف إلى تنظيم المو�
 
 <script>
 
+/* السنوات الدراسية */
+
 const years={
 primary:["الأولى ابتدائي","الثانية ابتدائي","الثالثة ابتدائي","الرابعة ابتدائي","الخامسة ابتدائي"],
 middle:["الأولى متوسط","الثانية متوسط","الثالثة متوسط","الرابعة متوسط"],
 secondary:["الأولى ثانوي","الثانية ثانوي","الثالثة ثانوي"]
 };
 
+/* المواد */
+
 const subjects={
 primary:["اللغة العربية","الرياضيات","الفرنسية","الإنجليزية","التربية الإسلامية","التربية العلمية","التاريخ والجغرافيا"],
 middle:["اللغة العربية","الرياضيات","الفرنسية","الإنجليزية","العلوم الطبيعية","العلوم الفيزيائية","التاريخ والجغرافيا","التربية الإسلامية","التربية المدنية","الإعلام الآلي"],
 secondary:["اللغة العربية","الرياضيات","الفرنسية","الإنجليزية","العلوم الطبيعية","العلوم الفيزيائية","التاريخ والجغرافيا","التربية الإسلامية","الإعلام الآلي","التكنولوجيا","الفلسفة"]
 };
+
+/* الشعب */
 
 const branches=[
 "جذع مشترك علوم وتكنولوجيا",
@@ -298,7 +297,8 @@ const branches=[
 "لغات أجنبية"
 ];
 
-/* المصادر التعليمية الخارجية */
+/* المصادر الخارجية */
+
 const resources=[
 {id:1,title:"الكتب المدرسية الرسمية",type:"books",source:"الديوان الوطني للمطبوعات المدرسية",official:true,url:"https://www.onps.dz/"},
 {id:2,title:"عناوين الكتب المدرسية",type:"books",source:"وزارة التربية الوطنية",official:true,url:"https://www.education.gov.dz/2016/02/24/عناوين-الكتب-المدرسية/"},
@@ -310,11 +310,15 @@ const resources=[
 ];
 
 /*
-مكتبة PDF:
-أضف بيانات ملفاتك الحقيقية هنا.
-يجب رفع ملف PDF إلى مجلد files داخل مستودع GitHub.
+=========================================
+مكتبة ملفات PDF الحقيقية
+=========================================
 
-مثال:
+لإضافة ملف:
+1. ارفع ملف PDF داخل مجلد اسمه files.
+2. أضف بياناته هنا داخل pdfFiles.
+
+مثال توضيحي، لا تتركه دون رفع الملف الحقيقي:
 
 {
  title:"درس الأعداد",
@@ -327,11 +331,26 @@ const resources=[
  file:"files/math.pdf"
 }
 
-لا تترك المثال دون رفع الملف الحقيقي.
+قيم stage:
+primary أو middle أو secondary
+
+قيم type:
+books, lessons, exams, exercises, summaries, official
+
+قيمة term:
+1 أو 2 أو 3
+
+قيمة branch:
+اسم الشعبة بالضبط، أو "" إذا كان الملف لا يخص شعبة محددة.
+
+=========================================
 */
 
 const pdfFiles=[
+/* أضف ملفات PDF الحقيقية هنا */
 ];
+
+/* قائمة المصادر */
 
 const sourceList=[
 ["وزارة التربية الوطنية","الموقع الرسمي للوزارة","https://www.education.gov.dz/",true],
@@ -344,9 +363,12 @@ const sourceList=[
 
 let stage="primary";
 
+/* تعبئة القوائم */
+
 function fill(id,values){
 const s=document.getElementById(id);
 s.innerHTML='<option value="all">الكل</option>';
+
 values.forEach(v=>{
 const o=document.createElement("option");
 o.value=v;
@@ -355,7 +377,10 @@ s.appendChild(o);
 });
 }
 
+/* اختيار الطور */
+
 function chooseStage(v,el){
+
 stage=v;
 
 document.querySelectorAll("#stages .tile")
@@ -367,44 +392,56 @@ fill("year",years[v]);
 fill("subject",subjects[v]);
 fill("branch",v==="secondary"?branches:[]);
 
+document.getElementById("term").value="all";
+document.getElementById("type").value="all";
+document.getElementById("search").value="";
+document.getElementById("pdfType").value="all";
+document.getElementById("pdfSearch").value="";
+
 render();
 renderPDFs();
 }
 
+/* اختيار نوع المورد */
+
 function chooseType(v){
+
 document.getElementById("type").value=v;
+document.getElementById("pdfType").value="all";
+
 render();
-document.getElementById("results")
+renderPDFs();
+
+document.getElementById("pdfResults")
 .scrollIntoView({behavior:"smooth"});
 }
 
+/* عرض المصادر الخارجية */
+
 function render(){
-const f={
-year:document.getElementById("year").value,
-branch:document.getElementById("branch").value,
-subject:document.getElementById("subject").value,
-term:document.getElementById("term").value,
-type:document.getElementById("type").value,
-q:document.getElementById("search").value.toLowerCase().trim()
-};
+
+const type=document.getElementById("type").value;
+const q=document.getElementById("search").value.toLowerCase().trim();
 
 const list=resources.filter(r=>
-(f.type==="all"||r.type===f.type)&&
-(!f.q||(r.title+" "+r.source).toLowerCase().includes(f.q))
+(type==="all"||r.type===type)&&
+(!q||(r.title+" "+r.source).toLowerCase().includes(q))
 );
 
 document.getElementById("count").textContent=
-"المصادر المطابقة: "+list.length;
+"المصادر الخارجية المطابقة: "+list.length+
+" | هذه روابط لمواقع خارجية وليست ملفات مصنفة حسب السنة والمادة.";
 
 const box=document.getElementById("results");
 box.innerHTML="";
 
 if(!list.length){
-box.textContent="لا توجد مصادر مطابقة.";
+box.innerHTML='<div class="empty">لا توجد مصادر مطابقة.</div>';
 return;
 }
 
 list.forEach(r=>{
+
 const d=document.createElement("div");
 d.className="resource";
 
@@ -426,30 +463,56 @@ a.textContent="فتح المصدر ↗";
 
 d.append(h,p,t,document.createElement("br"),a);
 box.append(d);
+
 });
 }
 
-/* عرض ملفات PDF */
+/* تصفية ملفات PDF */
 
 function renderPDFs(){
 
-const type=document.getElementById("pdfType").value;
-const q=document.getElementById("pdfSearch").value.toLowerCase().trim();
+const selectedYear=document.getElementById("year").value;
+const selectedBranch=document.getElementById("branch").value;
+const selectedSubject=document.getElementById("subject").value;
+const selectedTerm=document.getElementById("term").value;
 
-const list=pdfFiles.filter(r=>
-(!r.stage||r.stage===stage)&&
-(type==="all"||r.type===type)&&
-(!q||(r.title+" "+r.subject+" "+r.year).toLowerCase().includes(q))
-);
+const pdfType=document.getElementById("pdfType").value;
+const mainType=document.getElementById("type").value;
+
+const type=pdfType==="all"?mainType:pdfType;
+
+const q1=document.getElementById("search").value.toLowerCase().trim();
+const q2=document.getElementById("pdfSearch").value.toLowerCase().trim();
+
+const list=pdfFiles.filter(r=>{
+
+const matchesStage=!r.stage||r.stage===stage;
+const matchesYear=selectedYear==="all"||r.year===selectedYear;
+const matchesBranch=selectedBranch==="all"||!r.branch||r.branch===selectedBranch;
+const matchesSubject=selectedSubject==="all"||r.subject===selectedSubject;
+const matchesTerm=selectedTerm==="all"||r.term===selectedTerm;
+const matchesType=type==="all"||r.type===type;
+
+const text=(r.title+" "+(r.subject||"")+" "+(r.year||"")+" "+(r.branch||"")).toLowerCase();
+
+const matchesSearch=!q1||text.includes(q1);
+const matchesPDFSearch=!q2||text.includes(q2);
+
+return matchesStage&&matchesYear&&matchesBranch&&
+matchesSubject&&matchesTerm&&matchesType&&
+matchesSearch&&matchesPDFSearch;
+
+});
 
 document.getElementById("pdfCount").textContent=
-"عدد الملفات المطابقة: "+list.length;
+"عدد ملفات PDF المطابقة: "+list.length;
 
 const box=document.getElementById("pdfResults");
 box.innerHTML="";
 
 if(list.length===0){
-box.innerHTML='<div class="empty">لا توجد ملفات PDF مضافة حاليًا. ستظهر الملفات هنا بعد إضافتها إلى مكتبة المنصة.</div>';
+box.innerHTML=
+'<div class="empty">لا توجد ملفات PDF مطابقة لهذه الاختيارات حاليًا. أضف ملفات حقيقية إلى مكتبة المنصة لتظهر هنا.</div>';
 return;
 }
 
@@ -465,7 +528,8 @@ const p=document.createElement("p");
 p.textContent=
 (item.year||"")+
 (item.subject?" | "+item.subject:"")+
-(item.term?" | الفصل "+item.term:"");
+(item.term?" | الفصل "+item.term:"")+
+(item.branch?" | "+item.branch:"");
 
 const read=document.createElement("button");
 read.textContent="📖 اقرأ الآن";
@@ -481,6 +545,7 @@ card.append(h,p,read,download);
 box.append(card);
 
 });
+
 }
 
 /* قارئ PDF */
@@ -510,11 +575,20 @@ link.rel="noopener noreferrer";
 link.className="action";
 link.textContent="فتح PDF في صفحة مستقلة";
 
-actions.append(link);
+const download=document.createElement("a");
+download.href=file;
+download.download="";
+download.className="action";
+download.textContent="تحميل الملف";
+
+actions.append(link,download);
 
 document.getElementById("readerPanel")
 .scrollIntoView({behavior:"smooth"});
+
 }
+
+/* فضاء الشهادات */
 
 function certificate(type){
 
@@ -538,17 +612,26 @@ a.rel="noopener noreferrer";
 a.textContent="تصفح الموارد التعليمية ↗";
 
 box.append(h,p,a);
+
 }
 
+/* المظهر */
+
 function toggleTheme(){
+
 document.body.classList.toggle("light");
+
 localStorage.setItem(
 "dz-theme",
 document.body.classList.contains("light")?"light":"dark"
 );
+
 }
 
+/* اللغة */
+
 function setLanguage(lang){
+
 if(lang==="ar"){
 document.documentElement.lang="ar";
 document.documentElement.dir="rtl";
@@ -560,17 +643,15 @@ alert(lang==="fr"?
 "Full translation will be added in a future version.");
 
 document.getElementById("language").value="ar";
+
 }
 
-/* تشغيل المنصة */
+/* إنشاء بطاقات المصادر */
 
-if(localStorage.getItem("dz-theme")==="light"){
-document.body.classList.add("light");
-}
+function loadSources(){
 
-fill("year",years.primary);
-fill("subject",subjects.primary);
-fill("branch",[]);
+const box=document.getElementById("sources");
+box.innerHTML="";
 
 sourceList.forEach(s=>{
 
@@ -594,11 +675,23 @@ a.rel="noopener noreferrer";
 a.textContent="زيارة المصدر ↗";
 
 d.append(h,p,tag,document.createElement("br"),a);
-
-document.getElementById("sources").append(d);
+box.append(d);
 
 });
 
+}
+
+/* تشغيل المنصة */
+
+if(localStorage.getItem("dz-theme")==="light"){
+document.body.classList.add("light");
+}
+
+fill("year",years.primary);
+fill("subject",subjects.primary);
+fill("branch",[]);
+
+loadSources();
 render();
 renderPDFs();
 
