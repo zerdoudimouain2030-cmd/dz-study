@@ -1,450 +1,607 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#06152d">
-<title>DZ STUDY | منصة النجاح الجزائرية</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0756d9">
+<title>DZ STUDY | المنصة التعليمية الجزائرية</title>
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap');
+
 :root{
---bg:#061326;--panel:#102542;--blue:#168cff;
---cyan:#38dcff;--white:#f4f8ff;--muted:#9bb0ca;
+--blue:#0756d9;
+--blue2:#1685ff;
+--dark:#092b65;
+--light:#edf5ff;
+--white:#fff;
+--text:#142c50;
+--muted:#71829c;
+--bg:#f5f8fd;
+--shadow:0 12px 35px rgba(20,65,130,.09);
 }
-html{scroll-behavior:smooth}
+*{box-sizing:border-box;margin:0;padding:0}
 body{
-font-family:Arial,sans-serif;background:var(--bg);
-color:var(--white);overflow-x:hidden;min-height:100vh
+font-family:'Cairo',sans-serif;
+background:var(--bg);color:var(--text);
+transition:.3s;min-height:100vh;
 }
-button,input,select{font:inherit}
+body.dark{
+--white:#14243d;--text:#edf4ff;
+--light:#203652;--muted:#b0c1d8;
+--bg:#0c192c;--shadow:0 12px 35px #0003;
+}
+button,input,select,textarea{font-family:inherit}
 button{cursor:pointer}
-body:before{
-content:"";position:fixed;inset:0;z-index:-2;
-background:
-radial-gradient(circle at 15% 15%,#0756a044,transparent 35%),
-radial-gradient(circle at 85% 75%,#007bba33,transparent 35%),
-#061326
-}
-.orb{position:fixed;width:220px;height:220px;
-background:#087bff33;filter:blur(65px);
-border-radius:50%;z-index:-1;pointer-events:none;
-animation:float 8s infinite alternate}
-.orb.a{top:10%;right:-100px}
-.orb.b{bottom:10%;left:-100px;animation-delay:2s}
-@keyframes float{to{transform:translate(40px,-50px) scale(1.3)}}
 header{
-height:70px;padding:0 6%;display:flex;align-items:center;
-justify-content:space-between;background:#07172beF;
-border-bottom:1px solid #ffffff14;position:sticky;top:0;z-index:20;
-backdrop-filter:blur(18px)
+background:var(--white);position:sticky;top:0;
+z-index:50;box-shadow:0 3px 20px #102d5010;
 }
-.logo{font-size:24px;font-weight:900;letter-spacing:1px}
-.logo span{color:var(--cyan)}
-.header-links{display:flex;gap:17px}
-.header-links button{background:none;border:0;color:#c6d9f0;font-size:13px}
-.header-links button:hover{color:var(--cyan)}
-.hero{text-align:center;padding:65px 18px 45px}
-.tag{display:inline-block;padding:9px 16px;border-radius:30px;
-background:#168cff19;border:1px solid #168cff66;color:var(--cyan);font-size:12px}
-.hero h1{font-size:clamp(35px,8vw,62px);line-height:1.4;margin:22px 0 12px}
-.gradient{background:linear-gradient(90deg,#168cff,#68eaff);
--webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p{max-width:540px;margin:auto;color:var(--muted);line-height:2;font-size:14px}
-.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:25px 0}
-.btn{border:0;border-radius:12px;padding:13px 21px;font-weight:bold;
-transition:.25s;text-decoration:none;display:inline-block}
-.btn:hover{transform:translateY(-4px)}
-.primary{background:linear-gradient(110deg,#0878ed,#28c7ff);color:white;
-box-shadow:0 0 25px #168cff44}
-.secondary{background:#ffffff0c;color:white;border:1px solid #ffffff30}
-.hero-art{max-width:530px;height:165px;margin:35px auto;
-border:1px solid #168cff55;border-radius:24px;
-background:linear-gradient(135deg,#12345a,#081a32);
-display:grid;place-items:center;position:relative;overflow:hidden}
-.hero-art:before,.hero-art:after{
-content:"";position:absolute;border:1px solid #38dcff66;border-radius:50%;
-animation:spin 14s linear infinite}
-.hero-art:before{width:180px;height:180px}
-.hero-art:after{width:130px;height:130px;animation-direction:reverse}
+.nav{
+max-width:1250px;margin:auto;padding:12px 18px;
+display:flex;align-items:center;justify-content:space-between;gap:12px;
+}
+.logo{font-size:23px;font-weight:900;color:var(--blue)}
+.logo span{
+background:linear-gradient(135deg,#0877ff,#073c9b);
+color:white;padding:7px 11px;border-radius:12px;margin-left:5px;
+}
+nav{display:flex;gap:17px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--text);font-size:12px;font-weight:800}
+nav a:hover{color:var(--blue)}
+.actions{display:flex;gap:7px}
+.icon-btn{
+border:0;background:var(--light);color:var(--blue);
+padding:9px 11px;border-radius:12px;font-size:17px;
+}
+.hero{max-width:1250px;margin:25px auto;padding:15px}
+.hero-card{
+background:linear-gradient(120deg,#063c9c,#0879f9);
+color:white;border-radius:27px;padding:45px;
+display:grid;grid-template-columns:1.2fr .8fr;
+align-items:center;overflow:hidden;position:relative;
+min-height:340px;
+}
+.hero-card:before{
+content:"";position:absolute;width:350px;height:350px;
+border:1px solid #ffffff30;border-radius:50%;
+right:45%;top:-200px;
+}
+.hero-content{position:relative;z-index:2}
+.tag{
+display:inline-block;background:#ffffff20;
+padding:7px 14px;border-radius:30px;font-size:12px;
+margin-bottom:18px;
+}
+.hero h1{font-size:clamp(27px,5vw,45px);line-height:1.5}
+.hero h1 span{color:#a9d5ff}
+.hero p{color:#e2edff;line-height:2;margin:15px 0 22px;font-size:14px}
+.btn-white{
+background:white;color:#0756d9;border:0;
+padding:12px 22px;border-radius:12px;font-weight:900;
+}
+.hero-art{height:220px;display:grid;place-items:center;position:relative}
+.book{
+width:140px;height:155px;background:white;border-radius:14px;
+display:grid;place-items:center;font-size:65px;
+box-shadow:15px 20px 35px #001c5740;
+animation:float 3s infinite;
+}
+.orbit{
+position:absolute;width:210px;height:210px;
+border:2px dashed #ffffff70;border-radius:50%;
+animation:spin 15s linear infinite;
+}
+.float{
+position:absolute;background:white;color:#0756d9;
+padding:11px;border-radius:15px;font-size:25px;
+animation:float 3s infinite alternate;
+}
+.f1{top:5px;right:10px}.f2{bottom:10px;left:10px}
+@keyframes float{50%{transform:translateY(-12px)}}
 @keyframes spin{to{transform:rotate(360deg)}}
-.hero-art span{font-size:70px;z-index:1;animation:bob 3s infinite ease-in-out}
-@keyframes bob{50%{transform:translateY(-12px)}}
-.search{max-width:550px;margin:25px auto;display:flex;gap:8px;
-padding:7px;background:#102542;border:1px solid #168cff55;border-radius:14px}
-.search input{flex:1;min-width:0;background:none;border:0;outline:0;
-color:white;padding:10px}
-.search button{background:var(--blue);border:0;color:white;padding:10px 17px;border-radius:9px}
-section{padding:38px 6%}
-.heading{text-align:center;margin-bottom:25px}
-.heading small{color:var(--cyan);letter-spacing:2px;font-size:11px}
-.heading h2{font-size:25px;margin:10px 0}
-.heading p{font-size:13px;color:var(--muted);line-height:1.8}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
-.card{background:linear-gradient(145deg,#142e4e,#0b1b32);
-border:1px solid #ffffff16;border-radius:17px;padding:20px 15px;
-transition:.3s;position:relative;overflow:hidden;cursor:pointer}
-.card:after{content:"";position:absolute;width:100px;height:100px;
-background:#168cff22;filter:blur(35px);left:-45px;top:-45px}
-.card:hover{transform:translateY(-6px);border-color:#38dcff88;
-box-shadow:0 12px 35px #007bff22}
-.ico{font-size:32px;display:block;margin-bottom:12px}
-.card h3{font-size:16px;margin-bottom:8px}
-.card p{font-size:12px;color:var(--muted);line-height:1.8}
-.card .more{display:block;color:var(--cyan);font-size:12px;margin-top:14px}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:25px auto;max-width:550px}
-.stat{background:#102542;border:1px solid #ffffff15;padding:17px 5px;
-text-align:center;border-radius:14px}
-.stat strong{display:block;color:var(--cyan);font-size:22px;margin-bottom:7px}
+.container{max-width:1250px;margin:38px auto;padding:0 18px}
+.heading{
+display:flex;justify-content:space-between;
+align-items:center;gap:12px;margin-bottom:19px;flex-wrap:wrap;
+}
+.heading h2{font-size:21px;font-weight:900}
+.heading p{font-size:12px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+.stat{
+background:var(--white);padding:17px;border-radius:17px;
+text-align:center;box-shadow:var(--shadow);
+}
+.stat strong{display:block;font-size:25px;color:var(--blue)}
 .stat span{font-size:11px;color:var(--muted)}
-.page{display:none;padding:30px 6%;min-height:70vh}
-.page.active{display:block;animation:appear .35s ease}
-#home.active{display:block}
-@keyframes appear{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-.back{background:#142e4e;color:white;border:1px solid #ffffff25;
-padding:11px 16px;border-radius:10px;margin-bottom:25px}
-.page-title{text-align:center;margin:15px 0 25px}
-.page-title .big{font-size:48px}
-.page-title h1{font-size:25px;color:var(--cyan);margin:12px 0}
-.page-title p{color:var(--muted);font-size:13px;line-height:1.8}
-.field{width:100%;padding:14px;background:#102542;color:white;
-border:1px solid #168cff66;border-radius:11px;margin:8px 0 18px;outline:none}
-.field option{background:#102542;color:white}
-.label{font-size:14px;color:#dcecff;display:block;margin-top:12px}
-.subject-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.subject{padding:16px 10px;border-radius:13px;background:#102542;
-border:1px solid #ffffff17;color:white;text-align:center}
-.subject:hover{border-color:var(--cyan)}
-.result{margin-top:22px}
-.result-box{padding:18px;background:#102542;border:1px solid #168cff55;border-radius:15px;margin-top:12px}
-.result-box h3{margin-bottom:9px;color:var(--cyan)}
-.result-box p{font-size:13px;color:var(--muted);line-height:1.8}
-.result-box a{color:var(--cyan)}
-.list{display:flex;flex-direction:column;gap:10px}
-.list-item{padding:16px;background:#102542;border:1px solid #ffffff17;
-border-radius:13px;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.list-item span{font-size:13px}
-.small-btn{border:0;background:#168cff;color:white;padding:9px 12px;border-radius:8px;font-size:12px}
-.quiz-question{background:#102542;border:1px solid #ffffff20;padding:18px;border-radius:15px;margin-bottom:12px}
-.quiz-question h3{font-size:15px;margin-bottom:13px;line-height:1.8}
-.answer{display:block;width:100%;text-align:right;padding:12px;margin:7px 0;
-background:#0a1a30;border:1px solid #ffffff1c;color:white;border-radius:9px}
-.answer.selected{border-color:var(--cyan);background:#0878ed33}
-footer{text-align:center;padding:30px 15px;border-top:1px solid #ffffff15;
-color:var(--muted);font-size:12px;line-height:2}
-footer strong{font-size:21px;color:white}
-.bottom{position:fixed;bottom:0;left:0;right:0;z-index:30;
-display:flex;justify-content:space-around;padding:10px 3px;
-background:#07172bf2;backdrop-filter:blur(18px);border-top:1px solid #ffffff19}
-.bottom button{background:none;border:0;color:#a9bfd9;font-size:11px}
-.bottom button span{display:block;font-size:19px;margin-bottom:4px}
-main{padding-bottom:70px}
-.empty{text-align:center;color:var(--muted);padding:25px;font-size:13px}
-@media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}}
-@media(max-width:480px){.header-links{gap:9px}.header-links button{font-size:11px}.hero{padding-top:48px}}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.card{
+background:var(--white);padding:20px;border-radius:19px;
+box-shadow:var(--shadow);border:1px solid #dce8f5;
+transition:.25s;overflow:hidden;
+}
+.card:hover{transform:translateY(-5px);border-color:#91c1ff}
+.card-icon{
+width:57px;height:57px;background:var(--light);
+border-radius:16px;display:grid;place-items:center;
+font-size:28px;margin-bottom:12px;
+}
+.card h3{font-size:16px;margin-bottom:7px}
+.card p{font-size:12px;color:var(--muted);line-height:1.9}
+.btn{
+border:0;background:var(--blue);color:white;
+padding:10px 16px;border-radius:11px;font-weight:800;
+margin-top:13px;
+}
+.btn:hover{background:#0643a7}
+.btn-soft{
+border:0;background:var(--light);color:var(--blue);
+padding:9px 13px;border-radius:10px;font-weight:800;
+}
+.stage{border-bottom:4px solid #3285ff}
+.stage:nth-child(2){border-bottom-color:#16b995}
+.stage:nth-child(3){border-bottom-color:#ffb34c}
+.toolbar{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:12px;background:var(--white);
+padding:17px;border-radius:18px;box-shadow:var(--shadow);
+margin-bottom:20px;
+}
+.field{
+width:100%;padding:12px;border-radius:11px;
+border:1px solid #dce7f6;background:var(--bg);
+color:var(--text);outline:none;
+}
+.field:focus{border-color:var(--blue)}
+.resources{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.resource-type{
+font-size:10px;color:var(--blue);
+background:var(--light);padding:5px 9px;
+border-radius:20px;display:inline-block;margin-bottom:9px;
+}
+.resource-card{position:relative}
+.resource-card h3{font-size:15px}
+.resource-card .meta{font-size:11px;color:var(--muted);margin-top:7px}
+.favorite{
+position:absolute;top:12px;left:12px;
+background:var(--light);border:0;padding:7px;
+border-radius:10px;
+}
+.exam{
+background:linear-gradient(120deg,#082e70,#075bd6);
+color:white;border-radius:22px;padding:25px;
+display:flex;justify-content:space-between;
+align-items:center;gap:15px;
+}
+.exam p{font-size:12px;color:#d5e7ff;margin-top:7px}
+.exam button{
+background:white;color:#0756d9;border:0;
+padding:11px 17px;border-radius:11px;font-weight:900;
+}
+.subjects{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.subject{
+background:var(--white);padding:17px;border-radius:16px;
+text-align:center;box-shadow:var(--shadow);
+transition:.2s;
+}
+.subject:hover{transform:scale(1.04)}
+.subject span{font-size:28px}
+.subject h3{font-size:12px;margin-top:7px}
+.panel{
+background:var(--white);padding:22px;
+border-radius:20px;box-shadow:var(--shadow);
+}
+.modal{
+position:fixed;inset:0;background:#06152dcc;
+z-index:100;display:none;place-items:center;padding:15px;
+}
+.modal.show{display:grid}
+.modal-box{
+width:100%;max-width:600px;max-height:85vh;
+overflow:auto;background:var(--white);color:var(--text);
+border-radius:22px;padding:25px;
+}
+.close{
+float:left;border:0;background:var(--light);
+color:var(--blue);padding:8px 12px;border-radius:9px;
+}
+.quiz-option{
+display:block;width:100%;text-align:right;
+padding:12px;margin:9px 0;border:1px solid #dce7f6;
+background:var(--light);color:var(--text);border-radius:11px;
+}
+.quiz-option:hover{border-color:var(--blue)}
+.notice{
+position:fixed;bottom:20px;left:20px;right:20px;
+max-width:390px;margin:auto;background:#082b65;
+color:white;padding:14px;border-radius:13px;
+text-align:center;z-index:150;box-shadow:var(--shadow);
+}
+.hidden{display:none!important}
+footer{
+margin-top:55px;background:#082b65;color:white;
+padding:35px 20px;text-align:center;
+}
+footer p{font-size:12px;color:#bed6f5;margin-top:8px}
+footer a{color:#a9d5ff}
+@media(max-width:750px){
+nav{display:none}
+.hero-card{grid-template-columns:1fr;padding:28px 22px}
+.hero-art{height:180px}
+.grid,.resources{grid-template-columns:repeat(2,1fr)}
+.stats{grid-template-columns:repeat(2,1fr)}
+.subjects{grid-template-columns:repeat(2,1fr)}
+.toolbar{grid-template-columns:1fr}
+}
+@media(max-width:430px){
+.grid,.resources{grid-template-columns:1fr}
+.hero-card{padding:25px 17px}
+}
 </style>
 </head>
 
 <body>
-<div class="orb a"></div><div class="orb b"></div>
 
 <header>
-<div class="logo">DZ <span>STUDY.</span></div>
-<nav class="header-links">
-<button onclick="go('home')">الرئيسية</button>
-<button onclick="go('bem')">BEM</button>
-<button onclick="go('bac')">BAC</button>
+<div class="nav">
+<div class="logo"><span>DZ</span> STUDY</div>
+<nav>
+<a href="#home" data-t="home">الرئيسية</a>
+<a href="#levels" data-t="levels">الأطوار</a>
+<a href="#library" data-t="library">المكتبة</a>
+<a href="#exams" data-t="exams">الشهادات</a>
+<a href="#quiz" data-t="quiz">اختبر نفسك</a>
 </nav>
+<div class="actions">
+<button class="icon-btn" onclick="toggleDark()">🌙</button>
+<button class="icon-btn" onclick="changeLanguage()">🌐</button>
+<button class="icon-btn" onclick="showFavorites()">♡</button>
+</div>
+</div>
 </header>
 
 <main>
 
-<!-- HOME -->
-<div id="home" class="page active">
-<div class="hero">
-<div class="tag">🇩🇿 المنصة التعليمية الجزائرية</div>
-<h1>اصنع مستقبلك<br><span class="gradient">بالعلم والنجاح</span></h1>
-<p>كل ما تحتاجه في رحلتك الدراسية. دروس، ملخصات، مواضيع، اختبارات ومكتبة تعليمية في مكان واحد.</p>
-<div class="actions">
-<button class="btn primary" onclick="go('bem')">ابدأ رحلتك ←</button>
-<button class="btn secondary" onclick="go('library')">المكتبة التعليمية</button>
+<section class="hero" id="home">
+<div class="hero-card">
+<div class="hero-content">
+<span class="tag" data-t="tag">🇩🇿 المنصة التعليمية الجزائرية</span>
+<h1 data-t="heroTitle">مستقبلك يبدأ من هنا مع <span>DZ STUDY</span></h1>
+<p data-t="heroText">تعلم، تدرب، اختبر نفسك وحقق النجاح في جميع مراحل دراستك.</p>
+<button class="btn-white" onclick="go('levels')" data-t="discover">اكتشف المنصة ←</button>
 </div>
-<div class="hero-art"><span>📚</span></div>
-<div class="search">
-<input id="searchInput" placeholder="ابحث عن درس أو مادة أو قسم...">
-<button onclick="searchSite()">بحث</button>
+<div class="hero-art">
+<div class="orbit"></div>
+<div class="book">📚</div>
+<div class="float f1">🎓</div>
+<div class="float f2">✏️</div>
 </div>
-</div>
-
-<div class="stats">
-<div class="stat"><strong> BEM </strong><span>التعليم المتوسط</span></div>
-<div class="stat"><strong> BAC </strong><span>البكالوريا</span></div>
-<div class="stat"><strong>∞</strong><span>فرص التعلم</span></div>
-</div>
-
-<section>
-<div class="heading">
-<small>YOUR EDUCATION</small>
-<h2>اكتشف أقسام المنصة</h2>
-<p>اختر القسم الذي تريد زيارته</p>
-</div>
-<div class="grid">
-<div class="card" onclick="go('bem')"><span class="ico">🎓</span><h3>شهادة التعليم المتوسط</h3><p>المواضيع والمواد والسنوات والحلول.</p><span class="more">دخول القسم ←</span></div>
-<div class="card" onclick="go('bac')"><span class="ico">🏆</span><h3>شهادة البكالوريا</h3><p>جميع الشعب والمواد والمواضيع.</p><span class="more">دخول القسم ←</span></div>
-<div class="card" onclick="go('lessons')"><span class="ico">📖</span><h3>الدروس والملخصات</h3><p>محتوى دراسي منظم للمراجعة.</p><span class="more">اكتشف المزيد ←</span></div>
-<div class="card" onclick="go('quiz')"><span class="ico">🧠</span><h3>اختبر معلوماتك</h3><p>أسئلة تدريبية واحسب نتيجتك.</p><span class="more">ابدأ الاختبار ←</span></div>
-<div class="card" onclick="go('library')"><span class="ico">📚</span><h3>المكتبة الرقمية</h3><p>ملفات وروابط تعليمية.</p><span class="more">افتح المكتبة ←</span></div>
-<div class="card" onclick="go('favorites')"><span class="ico">⭐</span><h3>المفضلة</h3><p>مواردك التي حفظتها.</p><span class="more">عرض المحفوظات ←</span></div>
 </div>
 </section>
-</div>
 
-<!-- BEM -->
-<div id="bem" class="page">
-<button class="back" onclick="go('home')">← العودة للرئيسية</button>
-<div class="page-title"><div class="big">🎓</div><h1>شهادة التعليم المتوسط BEM</h1><p>فضاء التحضير لشهادة التعليم المتوسط</p></div>
-<label class="label">اختر سنة الامتحان</label>
-<select class="field" id="bemYear"></select>
-<label class="label">اختر المادة</label>
-<div class="subject-grid" id="bemSubjects"></div>
-<div id="bemResult" class="result"></div>
+<section class="container">
+<div class="stats">
+<div class="stat"><strong>11</strong><span>سنة دراسية</span></div>
+<div class="stat"><strong>3</strong><span>لغات</span></div>
+<div class="stat"><strong>7+</strong><span>أنواع موارد</span></div>
+<div class="stat"><strong>24/7</strong><span>تعلم في أي وقت</span></div>
 </div>
+</section>
 
-<!-- BAC -->
-<div id="bac" class="page">
-<button class="back" onclick="go('home')">← العودة للرئيسية</button>
-<div class="page-title"><div class="big">🏆</div><h1>شهادة البكالوريا BAC</h1><p>اختر شعبتك ثم المادة التي تريد مراجعتها</p></div>
-<label class="label">اختر الشعبة</label>
-<select id="bacBranch" class="field" onchange="loadBACSubjects()">
-<option value="">اختر شعبتك</option>
-<option>علوم تجريبية</option>
-<option>رياضيات</option>
-<option>تقني رياضي</option>
-<option>تسيير واقتصاد</option>
-<option>آداب وفلسفة</option>
-<option>لغات أجنبية</option>
-</select>
-<label class="label">اختر سنة الامتحان</label>
-<select class="field" id="bacYear"></select>
-<label class="label">المواد</label>
-<div id="bacSubjects" class="subject-grid"></div>
-<div id="bacResult" class="result"></div>
+<section class="container" id="levels">
+<div class="heading">
+<div><h2>🎓 الأطوار التعليمية</h2><p>اختر مرحلتك الدراسية</p></div>
 </div>
-
-<!-- LESSONS -->
-<div id="lessons" class="page">
-<button class="back" onclick="go('home')">← العودة للرئيسية</button>
-<div class="page-title"><div class="big">📖</div><h1>الدروس والملخصات</h1><p>اختر المادة للوصول إلى مواردها</p></div>
-<div id="lessonSubjects" class="list"></div>
-</div>
-
-<!-- LIBRARY -->
-<div id="library" class="page">
-<button class="back" onclick="go('home')">← العودة للرئيسية</button>
-<div class="page-title"><div class="big">📚</div><h1>المكتبة الرقمية</h1><p>مساحة للموارد والملفات التعليمية</p></div>
 <div class="grid">
-<div class="card"><span class="ico">📄</span><h3>ملفات PDF</h3><p>ملفات تعليمية قابلة للإضافة.</p></div>
-<div class="card"><span class="ico">📝</span><h3>مواضيع الامتحانات</h3><p>أرشيف المواضيع السابقة.</p></div>
-<div class="card"><span class="ico">✅</span><h3>الحلول</h3><p>الحلول النموذجية للمواضيع.</p></div>
-<div class="card"><span class="ico">📌</span><h3>المراجع</h3><p>مصادر تعليمية مفيدة.</p></div>
+<div class="card stage">
+<div class="card-icon">🧸</div>
+<h3>الطور الابتدائي</h3>
+<p>من السنة الأولى إلى الخامسة ابتدائي.</p>
+<button class="btn" onclick="selectStage('ابتدائي')">استكشف ←</button>
 </div>
-<div class="result-box">
-<h3>📥 كيف نضيف ملفًا؟</h3>
-<p>يمكن إضافة رابط ملف PDF حقيقي لكل موضوع لاحقًا، وسيظهر هنا للقراءة أو التحميل.</p>
+<div class="card stage">
+<div class="card-icon">📘</div>
+<h3>الطور المتوسط</h3>
+<p>من السنة الأولى إلى الرابعة متوسط.</p>
+<button class="btn" onclick="selectStage('متوسط')">استكشف ←</button>
 </div>
+<div class="card stage">
+<div class="card-icon">🔬</div>
+<h3>الطور الثانوي</h3>
+<p>من السنة الأولى إلى الثالثة ثانوي وجميع الشعب.</p>
+<button class="btn" onclick="selectStage('ثانوي')">استكشف ←</button>
+</div>
+</div>
+</section>
+
+<section class="container" id="library">
+<div class="heading">
+<div><h2>📚 المكتبة التعليمية</h2><p>ابحث عن الدروس والفروض والاختبارات</p></div>
 </div>
 
-<!-- QUIZ -->
-<div id="quiz" class="page">
-<button class="back" onclick="go('home')">← العودة للرئيسية</button>
-<div class="page-title"><div class="big">🧠</div><h1>اختبر معلوماتك</h1><p>أسئلة تدريبية قصيرة</p></div>
-<div id="quizArea"></div>
-<button class="btn primary" onclick="gradeQuiz()">احسب نتيجتي</button>
-<div id="quizResult" class="result"></div>
+<div class="toolbar">
+<select class="field" id="grade" onchange="renderResources()">
+<option value="all">جميع السنوات</option>
+<option>الأولى ابتدائي</option>
+<option>الثانية ابتدائي</option>
+<option>الثالثة ابتدائي</option>
+<option>الرابعة ابتدائي</option>
+<option>الخامسة ابتدائي</option>
+<option>الأولى متوسط</option>
+<option>الثانية متوسط</option>
+<option>الثالثة متوسط</option>
+<option>الرابعة متوسط</option>
+<option>الأولى ثانوي</option>
+<option>الثانية ثانوي</option>
+<option>الثالثة ثانوي</option>
+</select>
+
+<select class="field" id="subject" onchange="renderResources()">
+<option value="all">جميع المواد</option>
+<option>اللغة العربية</option>
+<option>الرياضيات</option>
+<option>اللغة الفرنسية</option>
+<option>اللغة الإنجليزية</option>
+<option>العلوم الطبيعية</option>
+<option>الفيزياء</option>
+<option>التاريخ والجغرافيا</option>
+<option>التربية الإسلامية</option>
+<option>الإعلام الآلي</option>
+<option>التكنولوجيا</option>
+<option>الفلسفة</option>
+</select>
+
+<select class="field" id="type" onchange="renderResources()">
+<option value="all">جميع الأنواع</option>
+<option>دروس</option>
+<option>ملخصات</option>
+<option>فروض</option>
+<option>اختبارات</option>
+<option>تمارين</option>
+<option>تصحيحات</option>
+<option>مواضيع الشهادات</option>
+</select>
 </div>
 
-<!-- FAVORITES -->
-<div id="favorites" class="page">
-<button class="back" onclick="go('home')">← العودة للرئيسية</button>
-<div class="page-title"><div class="big">⭐</div><h1>المفضلة</h1><p>المواد التي حفظتها للرجوع إليها</p></div>
-<div id="favoriteList" class="list"></div>
-</div>
+<input class="field" id="search" placeholder="🔍 ابحث باسم الدرس أو المادة..." oninput="renderResources()" style="margin-bottom:20px">
 
-<!-- ABOUT -->
-<div id="about" class="page">
-<button class="back" onclick="go('home')">← العودة للرئيسية</button>
-<div class="page-title"><div class="big">💙</div><h1>عن DZ STUDY</h1><p>منصة تعليمية تهدف إلى تنظيم الموارد الدراسية ومساعدة التلاميذ على المراجعة والتحضير للامتحانات.</p></div>
-<div class="result-box"><h3>رؤيتنا</h3><p>تسهيل الوصول إلى المعرفة والموارد التعليمية لكل طالب جزائري.</p></div>
-<div class="result-box"><h3>اتصل بنا</h3><p>يمكن إضافة بريد إلكتروني أو وسيلة تواصل رسمية هنا لاحقًا.</p></div>
+<div class="heading">
+<h2>📂 الموارد المتاحة</h2>
+<span id="count" style="font-size:12px;color:var(--muted)"></span>
 </div>
+<div class="resources" id="resourceList"></div>
+</section>
+
+<section class="container" id="exams">
+<div class="heading">
+<div><h2>🏆 التحضير للشهادات</h2><p>مراجعة شاملة للشهادات الوطنية</p></div>
+</div>
+<div class="grid">
+<div class="exam">
+<div><h2>BEM</h2><p>شهادة التعليم المتوسط</p></div>
+<button onclick="certificate('BEM')">استكشف ←</button>
+</div>
+<div class="exam" style="background:linear-gradient(120deg,#087b91,#10a6bb)">
+<div><h2>BAC</h2><p>شهادة البكالوريا</p></div>
+<button onclick="certificate('BAC')">استكشف ←</button>
+</div>
+</div>
+</section>
+
+<section class="container" id="subjects">
+<div class="heading">
+<div><h2>📖 المواد الدراسية</h2><p>اختر المادة وابحث عن مواردها</p></div>
+</div>
+<div class="subjects" id="subjectGrid"></div>
+</section>
+
+<section class="container" id="quiz">
+<div class="heading">
+<div><h2>🧠 اختبر معلوماتك</h2><p>اختبارات تفاعلية ونظام نقاط</p></div>
+</div>
+<div class="panel">
+<h3>🎯 تحدي المعرفة</h3>
+<p style="color:var(--muted);font-size:13px;margin-top:8px">أجب عن الأسئلة واحصل على نقاطك.</p>
+<button class="btn" onclick="startQuiz()">ابدأ الاختبار ←</button>
+<div id="quizResult" style="margin-top:15px"></div>
+</div>
+</section>
+
+<section class="container" id="favorites">
+<div class="heading">
+<div><h2>❤️ مفضلتي</h2><p>الموارد التي حفظتها</p></div>
+</div>
+<div class="resources" id="favoriteList"></div>
+</section>
+
+<section class="container" id="admin">
+<div class="heading">
+<div><h2>⚙️ إدارة الموارد</h2><p>إضافة موارد تعليمية إلى هذه النسخة من المنصة</p></div>
+</div>
+<div class="panel">
+<input class="field" id="newName" placeholder="اسم الدرس أو الفرض">
+<select class="field" id="newGrade" style="margin-top:10px">
+<option>الأولى ابتدائي</option><option>الثانية ابتدائي</option>
+<option>الثالثة ابتدائي</option><option>الرابعة ابتدائي</option>
+<option>الخامسة ابتدائي</option><option>الأولى متوسط</option>
+<option>الثانية متوسط</option><option>الثالثة متوسط</option>
+<option>الرابعة متوسط</option><option>الأولى ثانوي</option>
+<option>الثانية ثانوي</option><option>الثالثة ثانوي</option>
+</select>
+<select class="field" id="newSubject" style="margin-top:10px">
+<option>الرياضيات</option><option>اللغة العربية</option>
+<option>اللغة الفرنسية</option><option>اللغة الإنجليزية</option>
+<option>العلوم الطبيعية</option><option>الفيزياء</option>
+<option>التاريخ والجغرافيا</option><option>التربية الإسلامية</option>
+<option>الإعلام الآلي</option><option>التكنولوجيا</option><option>الفلسفة</option>
+</select>
+<select class="field" id="newType" style="margin-top:10px">
+<option>دروس</option><option>ملخصات</option><option>فروض</option>
+<option>اختبارات</option><option>تمارين</option><option>تصحيحات</option>
+<option>مواضيع الشهادات</option>
+</select>
+<input class="field" id="newUrl" placeholder="رابط ملف PDF أو المورد" style="margin-top:10px">
+<button class="btn" onclick="addResource()">+ إضافة المورد</button>
+<p style="font-size:11px;color:var(--muted);margin-top:10px">هذه لوحة محلية تجريبية وليست لوحة إدارة آمنة للنشر العام.</p>
+</div>
+</section>
 
 </main>
 
 <footer>
-<strong>DZ STUDY.</strong>
-<p>معًا نحو مستقبل أفضل 🇩🇿</p>
-<p>منصة تعليمية مستقلة</p>
-<p>© 2026 DZ STUDY</p>
+<strong style="font-size:23px">DZ STUDY 🇩🇿</strong>
+<p>منصة تعليمية لدعم التلميذ الجزائري من الابتدائي إلى البكالوريا.</p>
+<p>© 2026 DZ STUDY | جميع الحقوق محفوظة</p>
 </footer>
 
-<div class="bottom">
-<button onclick="go('home')"><span>🏠</span>الرئيسية</button>
-<button onclick="go('bem')"><span>🎓</span>BEM</button>
-<button onclick="go('bac')"><span>🏆</span>BAC</button>
-<button onclick="go('library')"><span>📚</span>المكتبة</button>
-<button onclick="go('favorites')"><span>⭐</span>المفضلة</button>
+<div class="modal" id="modal">
+<div class="modal-box">
+<button class="close" onclick="closeModal()">✕</button>
+<div id="modalContent"></div>
+</div>
 </div>
 
+<div class="notice hidden" id="notice"></div>
+
 <script>
-const subjects=[
-"الرياضيات","اللغة العربية","العلوم الفيزيائية",
-"علوم الطبيعة والحياة","اللغة الفرنسية","اللغة الإنجليزية",
-"التاريخ والجغرافيا","التربية الإسلامية","التربية المدنية"
+// ==================================
+// بيانات المنصة
+// ==================================
+
+let resources = [
+{ id:1,grade:"الأولى ثانوي",subject:"الرياضيات",type:"دروس",name:"مقدمة في الرياضيات",desc:"مراجعة المفاهيم الأساسية.",url:""},
+{ id:2,grade:"الأولى ثانوي",subject:"العلوم الطبيعية",type:"دروس",name:"التنظيم الوظيفي للكائن الحي",desc:"درس العلوم الطبيعية.",url:""},
+{ id:3,grade:"الأولى ثانوي",subject:"الفيزياء",type:"تمارين",name:"تمارين الحركة",desc:"تطبيقات وتمارين تدريبية.",url:""},
+{ id:4,grade:"الرابعة متوسط",subject:"الرياضيات",type:"مواضيع الشهادات",name:"مواضيع BEM",desc:"مجموعة مواضيع شهادة التعليم المتوسط.",url:""},
+{ id:5,grade:"الثالثة ثانوي",subject:"الرياضيات",type:"مواضيع الشهادات",name:"مواضيع BAC",desc:"مواضيع البكالوريا للمراجعة.",url:""},
+{ id:6,grade:"الأولى متوسط",subject:"اللغة العربية",type:"ملخصات",name:"ملخصات اللغة العربية",desc:"مراجعة دروس اللغة العربية.",url:""},
+{ id:7,grade:"الأولى ابتدائي",subject:"الرياضيات",type:"تمارين",name:"تمارين الحساب",desc:"تدريبات الحساب الأساسية.",url:""},
+{ id:8,grade:"الثانية ابتدائي",subject:"اللغة العربية",type:"دروس",name:"دروس القراءة",desc:"تدريبات اللغة العربية.",url:""},
+{ id:9,grade:"الثالثة متوسط",subject:"الفيزياء",type:"فروض",name:"فرض في الفيزياء",desc:"نموذج تدريبي.",url:""},
+{ id:10,grade:"الثالثة ثانوي",subject:"الفلسفة",type:"ملخصات",name:"ملخصات الفلسفة",desc:"مراجعة المفاهيم الفلسفية.",url:""},
+{ id:11,grade:"الخامسة ابتدائي",subject:"اللغة الفرنسية",type:"اختبارات",name:"اختبار اللغة الفرنسية",desc:"نموذج تدريبي.",url:""},
+{ id:12,grade:"الرابعة متوسط",subject:"التاريخ والجغرافيا",type:"تصحيحات",name:"مراجعة التاريخ والجغرافيا",desc:"موارد للمراجعة.",url:""}
 ];
 
-const branches={
-"علوم تجريبية":["علوم الطبيعة والحياة","الرياضيات","العلوم الفيزيائية","اللغة العربية","اللغة الفرنسية","اللغة الإنجليزية","الفلسفة","التاريخ والجغرافيا","العلوم الإسلامية"],
-"رياضيات":["الرياضيات","العلوم الفيزيائية","علوم الطبيعة والحياة","اللغة العربية","اللغة الفرنسية","اللغة الإنجليزية","الفلسفة","التاريخ والجغرافيا"],
-"تقني رياضي":["الرياضيات","العلوم الفيزيائية","التكنولوجيا","اللغة العربية","اللغة الفرنسية","اللغة الإنجليزية","الفلسفة","التاريخ والجغرافيا"],
-"تسيير واقتصاد":["التسيير المحاسبي والمالي","الاقتصاد والمناجمنت","الرياضيات","القانون","اللغة العربية","اللغة الفرنسية","اللغة الإنجليزية","الفلسفة"],
-"آداب وفلسفة":["الفلسفة","اللغة العربية","التاريخ والجغرافيا","اللغة الفرنسية","اللغة الإنجليزية","العلوم الإسلامية"],
-"لغات أجنبية":["اللغة العربية","اللغة الفرنسية","اللغة الإنجليزية","لغة أجنبية ثالثة","الفلسفة","التاريخ والجغرافيا","العلوم الإسلامية"]
-};
+const subjects = [
+["📖","اللغة العربية"],["🇫🇷","اللغة الفرنسية"],
+["🇬🇧","اللغة الإنجليزية"],["➗","الرياضيات"],
+["⚛️","الفيزياء"],["🧬","العلوم الطبيعية"],
+["🌍","التاريخ والجغرافيا"],["🕌","التربية الإسلامية"],
+["💻","الإعلام الآلي"],["⚙️","التكنولوجيا"],
+["🧠","الفلسفة"],["🏃","التربية البدنية"]
+];
 
-function fillYears(id){
-let select=document.getElementById(id);
-for(let y=2007;y<=2026;y++){
-let option=document.createElement("option");
-option.value=y;option.textContent=y;select.appendChild(option);
+let favorites = JSON.parse(localStorage.getItem("dzFavorites")||"[]");
+let currentLanguage="ar";
+let score=0;
+
+// ==================================
+// أدوات عامة
+// ==================================
+
+function notify(message){
+let box=document.getElementById("notice");
+box.textContent=message;
+box.classList.remove("hidden");
+clearTimeout(window.noticeTimer);
+window.noticeTimer=setTimeout(()=>box.classList.add("hidden"),3000);
 }
-select.value="2026";
-}
-fillYears("bemYear");
-fillYears("bacYear");
 
 function go(id){
-document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
-document.getElementById(id).classList.add("active");
-window.scrollTo({top:0,behavior:"smooth"});
-if(id==="favorites")showFavorites();
+document.getElementById(id).scrollIntoView({behavior:"smooth"});
 }
 
-function showSubjectGrid(container,items,type){
-let box=document.getElementById(container);
-box.innerHTML="";
-items.forEach((name,i)=>{
-let b=document.createElement("button");
-b.className="subject";
-b.textContent=["📐","📖","⚗️","🧬","🇫🇷","🇬🇧","🌍","📿","📝"][i%9]+" "+name;
-b.onclick=()=>selectResource(type,name);
-box.appendChild(b);
-});
+function toggleDark(){
+document.body.classList.toggle("dark");
+localStorage.setItem("dzDark",document.body.classList.contains("dark"));
 }
 
-showSubjectGrid("bemSubjects",subjects,"BEM");
-showSubjectGrid("lessonSubjects",subjects,"LESSON");
-
-function loadBACSubjects(){
-let branch=document.getElementById("bacBranch").value;
-showSubjectGrid("bacSubjects",branches[branch]||[],"BAC");
-document.getElementById("bacResult").innerHTML="";
+if(localStorage.getItem("dzDark")==="true"){
+document.body.classList.add("dark");
 }
 
-function selectResource(type,name){
-let year=document.getElementById(type==="BEM"?"bemYear":"bacYear")?.value||"";
-let branch=type==="BAC"?document.getElementById("bacBranch").value:"";
-if(type==="BAC"&&!branch){alert("اختر الشعبة أولاً");return}
-let key=type+"|"+name+"|"+year+"|"+branch;
-let result=document.getElementById(type==="BEM"?"bemResult":"bacResult");
-if(type==="LESSON"){
-result=document.getElementById("lessonSubjects");
+function openModal(html){
+document.getElementById("modalContent").innerHTML=html;
+document.getElementById("modal").classList.add("show");
 }
-let html=`
-<div class="result-box">
-<h3>${name}</h3>
-<p>${type==="LESSON"?"قسم الدروس والملخصات":"سنة "+year+" · "+(branch||"BEM")}</p>
-<p style="margin-top:10px">يمكن إضافة الموضوع الحقيقي والحل وملف PDF لهذا الاختيار.</p>
-<button class="small-btn" style="margin-top:13px" onclick="addFavorite('${key.replace(/'/g,"")}','${name.replace(/'/g,"")}')">⭐ أضف إلى المفضلة</button>
-</div>`;
-if(type==="LESSON")result.insertAdjacentHTML("beforeend",html);
-else result.innerHTML=html;
+function closeModal(){
+document.getElementById("modal").classList.remove("show");
 }
 
-function getFavorites(){
-try{return JSON.parse(localStorage.getItem("dzFavorites")||"[]")}
-catch(e){return []}
-}
-function addFavorite(key,name){
-let f=getFavorites();
-if(!f.some(x=>x.key===key)){
-f.push({key,name});
-localStorage.setItem("dzFavorites",JSON.stringify(f));
-alert("تمت الإضافة إلى المفضلة ⭐");
-}else alert("هذا العنصر موجود بالفعل في المفضلة");
-}
-function showFavorites(){
-let box=document.getElementById("favoriteList");
-let f=getFavorites();
-if(!f.length){box.innerHTML='<div class="empty">لم تحفظ أي مادة بعد ⭐</div>';return}
-box.innerHTML="";
-f.forEach((item,i)=>{
-let div=document.createElement("div");
-div.className="list-item";
-let span=document.createElement("span");
-span.textContent="⭐ "+item.name;
-let btn=document.createElement("button");
-btn.className="small-btn";btn.textContent="حذف";
-btn.onclick=()=>{
-let current=getFavorites();current.splice(i,1);
-localStorage.setItem("dzFavorites",JSON.stringify(current));showFavorites();
+// ==================================
+// الأطوار والسنوات
+// ==================================
+
+function selectStage(stage){
+const grades={
+"ابتدائي":"الأولى ابتدائي",
+"متوسط":"الأولى متوسط",
+"ثانوي":"الأولى ثانوي"
 };
-div.append(span,btn);box.appendChild(div);
-});
+document.getElementById("grade").value=grades[stage];
+renderResources();
+go("library");
 }
 
-const questions=[
-{q:"ما ناتج 5 × 6 ؟",a:["11","30","56"],correct:1},
-{q:"ما الكوكب المعروف بالكوكب الأحمر؟",a:["المريخ","الزهرة","زحل"],correct:0},
-{q:"ما وحدة قياس شدة التيار الكهربائي؟",a:["الفولت","الأمبير","المتر"],correct:1},
-{q:"كم عدد أيام الأسبوع؟",a:["5","6","7"],correct:2},
-{q:"ما الغاز الذي تمتصه النباتات في التركيب الضوئي؟",a:["الأكسجين","ثاني أكسيد الكربون","الآزوت"],correct:1}
-];
-let answers={};
-function renderQuiz(){
-let area=document.getElementById("quizArea");
-area.innerHTML="";
-questions.forEach((q,i)=>{
-let div=document.createElement("div");div.className="quiz-question";
-let h=document.createElement("h3");h.textContent=(i+1)+". "+q.q;div.appendChild(h);
-q.a.forEach((a,j)=>{
-let b=document.createElement("button");b.className="answer";
-b.textContent=a;
-b.onclick=()=>{
-answers[i]=j;
-div.querySelectorAll(".answer").forEach(x=>x.classList.remove("selected"));
-b.classList.add("selected");
-};
-div.appendChild(b);
-});
-area.appendChild(div);
-});
-}
-renderQuiz();
-function gradeQuiz(){
-let score=0;
-questions.forEach((q,i)=>{if(answers[i]===q.correct)score++});
-document.getElementById("quizResult").innerHTML=
-'<div class="result-box"><h3>نتيجتك: '+score+' / '+questions.length+'</h3><p>واصل التدريب والتعلم، فالنجاح يأتي بالمثابرة! 💙</p></div>';
+function certificate(type){
+document.getElementById("grade").value=
+type==="BEM"?"الرابعة متوسط":"الثالثة ثانوي";
+document.getElementById("type").value="مواضيع الشهادات";
+renderResources();
+go("library");
 }
 
-function searchSite(){
-let q=document.getElementById("searchInput").value.trim().toLowerCase();
-if(!q){alert("اكتب كلمة للبحث");return}
-let found=subjects.find(s=>s.toLowerCase().includes(q));
-if(found){
-go("lessons");
-let items=document.querySelectorAll("#lessonSubjects .list-item");
-if(items.length)items.forEach(x=>x.style.display=x.innerText.includes(found)?"flex":"none");
-else selectResource("LESSON",found);
-}else if("bem شهادة التعليم المتوسط".includes(q)){go("bem")}
-el
+// ==================================
+// عرض الموارد والبحث
+// ==================================
+
+function renderResources(){
+const grade=document.getElementById("grade").value;
+const subject=document.getElementById("subject").value;
+const type=document.getElementById("type").value;
+const search=document.getElementById("search").value.toLowerCase();
+
+const filtered=resources.filter(r=>
+(grade==="all"||r.grade===grade)&&
+(subject==="all"||r.subject===subject)&&
+(type==="all"||r.type===type)&&
+(r.name+" "+r.desc+" "+r.subject+" "+r.grade).toLowerCase().includes(search)
+);
+
+document.getElementById("count").textContent=
+filtered.length+" مورد";
+
+const list=document.getElementById("resourceList");
+list.innerHTML="";
+
+if(!filtered.length){
+list.innerHTML='<div class="card"><h3>📂 لا توجد نتائج</h3><p>لم نعثر على موارد مطابقة لبحثك.</p></div>';
+return;
+}
+
+filtered.forEach(r=>{
+const card=document.createElement("div");
+card.className="card resource-card";
+
+const favorite=favorites.includes(r.id);
+const typeLabel=document.createElement("span");
+typeLabel.className="resource-type";
+typeLabel.textContent=r.type;
+
+const title=document.createElement("h3");
+title.textContent="📚 "+r.name;
+
+const desc=document.createElement("p");
+desc.textContent=r.desc;
+
+const meta=document.createElement("div");
+meta.className="meta";
+meta.textContent=r.grade+" • "+r.subject;
+
+const open=document.createElement("button");
+open.className="btn";
+open.textContent="عرض المورد ←";
+open.onclick=()=>openResource(r.id);
+
