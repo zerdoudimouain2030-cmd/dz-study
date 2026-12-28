@@ -3,71 +3,133 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>DZ STUDY</title>
+<title>DZ STUDY | منصتك التعليمية</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#f3f6fc;font-family:Arial;color:#172c50}
-header{background:linear-gradient(135deg,#092c67,#1765c1);color:white;padding:30px 20px 35px;border-radius:0 0 28px 28px}
-header h1{font-size:32px;margin:0}
-header p{color:#d6e7ff}
-main{padding:20px;max-width:650px;margin:auto}
-.search{width:100%;padding:15px;border:1px solid #dce4f2;border-radius:13px;font-size:16px;margin:12px 0}
-h2{font-size:21px}
-.card{background:white;padding:20px;border-radius:17px;margin:14px 0;box-shadow:0 4px 15px #dce5f2}
-.card h3{color:#1452a0;margin-top:0}
-.card p{color:#687994;line-height:1.7}
-button{background:#1555a8;color:white;border:0;padding:12px 20px;border-radius:10px;font-size:15px;cursor:pointer}
-footer{text-align:center;padding:25px;color:#71809a}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f3f7ff;color:#14213d}
+header{background:linear-gradient(135deg,#071d49,#0878ed);color:white;padding:25px 18px 35px;border-radius:0 0 28px 28px}
+nav{display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px}
+.logo span{color:#65c8ff}
+.menu{font-size:23px}
+.welcome{margin-top:35px}
+.welcome small{color:#b9dcff}
+.welcome h1{font-size:27px;margin:12px 0}
+.welcome p{color:#d6eaff;line-height:1.8}
+.search{margin-top:23px;background:white;border-radius:13px;padding:14px;color:#64748b}
+main{padding:22px 16px}
+.section-title{display:flex;justify-content:space-between;align-items:center;margin:12px 0 17px}
+.section-title h2{font-size:20px}
+.section-title span{color:#1681ee;font-size:13px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.card{background:white;padding:19px 13px;border-radius:17px;box-shadow:0 5px 18px #163d7110;border:1px solid #e8effb}
+.card .emoji{font-size:29px}
+.card h3{margin:12px 0 7px;font-size:17px}
+.card p{font-size:12px;color:#718096;line-height:1.7}
+.blue{background:linear-gradient(135deg,#0878ed,#0645a5);color:white}
+.blue p{color:#d8eaff}
+.full{margin-top:25px}
+.list{display:flex;flex-direction:column;gap:11px}
+.item{background:white;border-radius:14px;padding:15px;display:flex;align-items:center;gap:13px;border:1px solid #e9eff8}
+.item .emoji{font-size:24px}
+.item h3{font-size:15px;margin-bottom:5px}
+.item p{font-size:12px;color:#718096}
+button{border:0;background:#0878ed;color:white;padding:10px 14px;border-radius:10px;font-weight:bold;cursor:pointer}
+footer{text-align:center;padding:25px;color:#8290a6;font-size:12px}
+.bottom{position:sticky;bottom:0;background:white;padding:13px;display:flex;justify-content:space-around;border-top:1px solid #e7edf6;color:#0878ed;font-size:12px}
+.bottom a{color:inherit;text-decoration:none;text-align:center}
+a{cursor:pointer}
 </style>
 </head>
 <body>
+
 <header>
-<h1>DZ STUDY 🎓</h1>
-<p>منصتك التعليمية الجزائرية</p>
-<p>تعلم اليوم، واصنع مستقبلك غدًا.</p>
+<nav>
+<div class="logo">DZ <span>STUDY</span></div>
+<div class="menu">☰</div>
+</nav>
+<div class="welcome">
+<small>منصتك التعليمية الجزائرية 🇩🇿</small>
+<h1>مستقبلك يبدأ من هنا!</h1>
+<p>كل ما تحتاجه للنجاح في دراستك، في مكان واحد.</p>
+</div>
+<div class="search">
+<input id="search" placeholder="🔍 ابحث عن درس أو مادة..." style="border:0;outline:none;width:100%;font-size:15px">
+</div>
 </header>
+
 <main>
-<input class="search" id="search" placeholder="ابحث عن قسم دراسي...">
-
-<h2>الأقسام التعليمية</h2>
-
-<div class="card">
-<h3>📘 شهادة التعليم المتوسط BEM</h3>
-<p>كل ما تحتاجه للتحضير لشهادة التعليم المتوسط.</p>
-<button onclick="show('BEM')">الدخول إلى القسم</button>
+<div class="section-title">
+<h2>الأقسام الرئيسية</h2><span>اكتشف المزيد ←</span>
 </div>
 
+<div class="cards">
+<div class="card blue" onclick="show('bem')">
+<div class="emoji">🎓</div>
+<h3>شهادة التعليم المتوسط</h3>
+<p>BEM · دروس ومواضيع وحلول</p>
+</div>
+<div class="card" onclick="show('bac')">
+<div class="emoji">🏆</div>
+<h3>شهادة البكالوريا</h3>
+<p>BAC · جميع الشعب والمواد</p>
+</div>
 <div class="card">
-<h3>🎓 شهادة البكالوريا BAC</h3>
-<p>مواضيع البكالوريا والدروس والمراجعة.</p>
-<button onclick="show('BAC')">الدخول إلى القسم</button>
+<div class="emoji">📚</div>
+<h3>الدروس والملخصات</h3>
+<p>مراجعة منظمة لجميع المواد</p>
+</div>
+<div class="card">
+<div class="emoji">📝</div>
+<h3>الاختبارات</h3>
+<p>اختبر معلوماتك وطوّر مستواك</p>
+</div>
 </div>
 
-<div class="card">
-<h3>📚 الدروس والملخصات</h3>
-<p>مكتبة تعليمية منظمة لمختلف المواد.</p>
-<button onclick="show('الدروس والملخصات')">استكشف</button>
+<div class="full">
+<div class="section-title">
+<h2>ماذا تريد أن تدرس؟</h2><span>المواد</span>
+</div>
+<div class="list" id="subjects">
+<div class="item"><div class="emoji">📐</div><div><h3>الرياضيات</h3><p>دروس وتمارين ومراجعة</p></div></div>
+<div class="item"><div class="emoji">⚗️</div><div><h3>العلوم الفيزيائية</h3><p>شرح وتطبيقات</p></div></div>
+<div class="item"><div class="emoji">🧬</div><div><h3>علوم الطبيعة والحياة</h3><p>ملخصات ودروس</p></div></div>
+<div class="item"><div class="emoji">📖</div><div><h3>اللغة العربية</h3><p>قواعد ونصوص وتعبير</p></div></div>
+<div class="item"><div class="emoji">🌍</div><div><h3>اللغة الفرنسية والإنجليزية</h3><p>قواعد ومفردات وتطبيقات</p></div></div>
+</div>
 </div>
 
-<div class="card">
-<h3>📝 مواضيع السنوات السابقة</h3>
-<p>تدرب على مواضيع الامتحانات السابقة.</p>
-<button onclick="show('المواضيع السابقة')">عرض المواضيع</button>
+<div class="full">
+<div class="section-title"><h2>مكتبة النجاح</h2></div>
+<div class="cards">
+<div class="card"><div class="emoji">📄</div><h3>مواضيع PDF</h3><p>ملفات للمراجعة والطباعة</p></div>
+<div class="card"><div class="emoji">✅</div><h3>الحلول النموذجية</h3><p>تعلم من الحلول المفصلة</p></div>
 </div>
-
-<div id="result"></div>
+</div>
 </main>
-<footer>© 2026 DZ STUDY</footer>
+
+<footer>
+<strong>DZ STUDY</strong><br><br>
+من أجل جيل متعلم وناجح 🇩🇿<br>
+© 2026 DZ STUDY
+</footer>
+
+<div class="bottom">
+<a href="#">🏠<br>الرئيسية</a>
+<a href="#subjects">📚<br>المواد</a>
+<a href="#" onclick="show('bem')">🎓<br>BEM</a>
+<a href="#" onclick="show('bac')">🏆<br>BAC</a>
+</div>
 
 <script>
-function show(name){
-document.getElementById('result').innerHTML=
-'<div class="card"><h2>'+name+'</h2><p>سيتم إضافة الدروس والمواضيع والحلول لهذا القسم.</p><button onclick="document.getElementById(\'result\').innerHTML=\'\'">رجوع</button></div>';
+function show(section){
+let title=section==='bem'?'شهادة التعليم المتوسط BEM':'شهادة البكالوريا BAC';
+alert('مرحباً بك في قسم '+title+'! سنضيف الدروس والمواضيع والملفات قريباً.');
 }
 document.getElementById('search').addEventListener('input',function(){
 let q=this.value.trim();
-document.querySelectorAll('main .card').forEach(c=>{
-c.style.display=c.innerText.includes(q)?'block':'none';
+document.querySelectorAll('#subjects .item').forEach(item=>{
+item.style.display=item.innerText.includes(q)?'flex':'none';
 });
 });
 </script>
