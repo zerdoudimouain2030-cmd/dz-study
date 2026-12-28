@@ -1,73 +1,371 @@
 
-{
-  "version": "1.0",
-  "platform": "DZ STUDY",
-  "description": "مكتبة الموارد التعليمية الجزائرية",
-  "resources": [
-    {
-      "id": 1,
-      "title": "الكتب المدرسية الرسمية",
-      "stage": "all",
-      "year": "all",
-      "branch": "all",
-      "subject": "all",
-      "term": "all",
-      "type": "books",
-      "source": "الديوان الوطني للمطبوعات المدرسية",
-      "official": true,
-      "url": "https://www.onps.dz/"
-    },
-    {
-      "id": 2,
-      "title": "عناوين الكتب المدرسية",
-      "stage": "all",
-      "year": "all",
-      "branch": "all",
-      "subject": "all",
-      "term": "all",
-      "type": "books",
-      "source": "وزارة التربية الوطنية",
-      "official": true,
-      "url": "https://www.education.gov.dz/2016/02/24/عناوين-الكتب-المدرسية/"
-    },
-    {
-      "id": 3,
-      "title": "بنك الفروض والاختبارات",
-      "stage": "all",
-      "year": "all",
-      "branch": "all",
-      "subject": "all",
-      "term": "all",
-      "type": "exams",
-      "source": "ExamDZ",
-      "official": false,
-      "url": "https://www.examdz.com/"
-    },
-    {
-      "id": 4,
-      "title": "المكتبة التعليمية",
-      "stage": "all",
-      "year": "all",
-      "branch": "all",
-      "subject": "all",
-      "term": "all",
-      "type": "lessons",
-      "source": "TwentyDZ",
-      "official": false,
-      "url": "https://twentydz.com/library/"
-    },
-    {
-      "id": 5,
-      "title": "موارد تعليمية متنوعة",
-      "stage": "all",
-      "year": "all",
-      "branch": "all",
-      "subject": "all",
-      "term": "all",
-      "type": "lessons",
-      "source": "Raji3DZ",
-      "official": false,
-      "url": "https://raji3dz.com/plan-du-site/"
-    }
-  ]
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07152e">
+<title>DZ STUDY | منصة التعليم الجزائرية</title>
+
+<style>
+:root {
+ --bg:#07152e;
+ --panel:#102344;
+ --panel2:#142d53;
+ --blue:#168cff;
+ --cyan:#28d8ff;
+ --text:#f3f8ff;
+ --muted:#a5bad5;
+ --border:#24466e;
 }
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,Tahoma,sans-serif;
+ background:radial-gradient(circle at top,#123767,var(--bg) 55%);
+ color:var(--text);
+ min-height:100vh;
+}
+body.light{
+ --bg:#edf4ff;--panel:#fff;--panel2:#e0ebfa;
+ --text:#10213c;--muted:#536780;--border:#c5d6ed;
+ background:var(--bg);
+}
+header{
+ padding:22px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ border-bottom:1px solid var(--border);
+ background:var(--bg);
+ position:sticky;top:0;z-index:5;
+}
+.logo{font-size:25px;font-weight:900;color:var(--cyan)}
+.logo span{color:var(--text)}
+button,select,input{
+ font:inherit;
+}
+button{
+ border:0;cursor:pointer;
+ border-radius:10px;padding:12px 16px;
+ background:var(--blue);color:white;
+}
+button:hover{filter:brightness(1.15)}
+.hero{
+ padding:48px 6% 30px;
+ text-align:center;
+}
+.hero h1{font-size:clamp(28px,6vw,48px);margin:8px}
+.hero h1 span{color:var(--cyan)}
+.hero p{color:var(--muted);line-height:1.8}
+.container{max-width:1100px;margin:auto;padding:20px}
+.panel{
+ background:var(--panel);
+ border:1px solid var(--border);
+ border-radius:17px;
+ padding:20px;margin-bottom:20px;
+}
+.section-title{font-size:20px;margin:0 0 17px}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:12px;
+}
+.tile{
+ padding:18px 12px;
+ background:var(--panel2);
+ border:1px solid var(--border);
+ border-radius:13px;
+ text-align:center;
+ cursor:pointer;
+ transition:.2s;
+}
+.tile:hover,.tile.active{
+ border-color:var(--cyan);
+ transform:translateY(-3px);
+ box-shadow:0 0 18px #168cff33;
+}
+.tile .emoji{font-size:28px;display:block;margin-bottom:9px}
+.filters{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+ gap:12px;
+}
+select,input{
+ width:100%;padding:13px;
+ border-radius:10px;
+ border:1px solid var(--border);
+ background:var(--panel2);
+ color:var(--text);
+ outline:none;
+}
+.resource{
+ padding:16px;
+ margin-bottom:12px;
+ border:1px solid var(--border);
+ border-radius:12px;
+ background:var(--panel2);
+}
+.resource h3{margin:0 0 10px}
+.resource p{color:var(--muted);font-size:13px}
+.resource a{color:var(--cyan);font-weight:bold}
+.tag{
+ display:inline-block;
+ background:#168cff22;
+ color:var(--cyan);
+ border-radius:6px;
+ padding:5px 8px;
+ font-size:12px;
+ margin:3px;
+}
+footer{
+ text-align:center;color:var(--muted);
+ padding:30px 15px;border-top:1px solid var(--border);
+ line-height:2;
+}
+.hidden{display:none}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">DZ <span>STUDY</span></div>
+ <button onclick="toggleTheme()">◐ المظهر</button>
+</header>
+
+<section class="hero">
+ <div class="tag">منصة التعليم الجزائرية</div>
+ <h1>مستقبلك يبدأ <span>بالعلم</span></h1>
+ <p>تعلّم، راجع، تدرب واستعد للامتحانات في مكان واحد.</p>
+</section>
+
+<main class="container">
+
+<section class="panel">
+ <h2 class="section-title">🎓 اختر الطور التعليمي</h2>
+ <div class="grid" id="stages">
+  <div class="tile active" onclick="chooseStage('primary',this)">
+   <span class="emoji">📚</span>الابتدائي
+  </div>
+  <div class="tile" onclick="chooseStage('middle',this)">
+   <span class="emoji">🏫</span>المتوسط
+  </div>
+  <div class="tile" onclick="chooseStage('secondary',this)">
+   <span class="emoji">🎓</span>الثانوي
+  </div>
+ </div>
+</section>
+
+<section class="panel">
+ <h2 class="section-title">🔎 ابحث عن مواردك التعليمية</h2>
+
+ <div class="filters">
+  <select id="year" onchange="render()">
+   <option value="all">كل السنوات</option>
+  </select>
+
+  <select id="branch" onchange="render()">
+   <option value="all">كل الشعب</option>
+  </select>
+
+  <select id="subject" onchange="render()">
+   <option value="all">كل المواد</option>
+  </select>
+
+  <select id="term" onchange="render()">
+   <option value="all">كل الفصول</option>
+   <option value="1">الفصل الأول</option>
+   <option value="2">الفصل الثاني</option>
+   <option value="3">الفصل الثالث</option>
+  </select>
+
+  <select id="type" onchange="render()">
+   <option value="all">كل أنواع الموارد</option>
+   <option value="lessons">الدروس</option>
+   <option value="books">الكتب</option>
+   <option value="exams">الفروض والاختبارات</option>
+   <option value="exercises">التمارين</option>
+   <option value="summaries">الملخصات</option>
+   <option value="official">مواضيع الشهادات</option>
+  </select>
+ </div>
+
+ <input id="search" placeholder="اكتب اسم الدرس أو المادة..." oninput="render()" style="margin-top:13px">
+</section>
+
+<section class="panel">
+ <h2 class="section-title">📂 الأقسام التعليمية</h2>
+ <div class="grid">
+  <div class="tile" onclick="chooseType('lessons')">📖 الدروس</div>
+  <div class="tile" onclick="chooseType('books')">📚 الكتب</div>
+  <div class="tile" onclick="chooseType('exams')">📝 الفروض والاختبارات</div>
+  <div class="tile" onclick="chooseType('exercises')">✏️ التمارين</div>
+  <div class="tile" onclick="chooseType('summaries')">📑 الملخصات</div>
+  <div class="tile" onclick="chooseType('official')">🏆 مواضيع الشهادات</div>
+ </div>
+</section>
+
+<section class="panel">
+ <h2 class="section-title">📚 الموارد التعليمية</h2>
+ <p id="count" style="color:var(--muted)"></p>
+ <div id="results"></div>
+</section>
+
+<section class="panel">
+ <h2 class="section-title">🌐 مصادر تعليمية</h2>
+ <div class="resource">
+  <h3>الديوان الوطني للمطبوعات المدرسية</h3>
+  <p>مصدر رسمي للكتب المدرسية.</p>
+  <a href="https://www.onps.dz/" target="_blank" rel="noopener">زيارة الموقع ↗</a>
+ </div>
+ <div class="resource">
+  <h3>وزارة التربية الوطنية</h3>
+  <p>الموقع الرسمي للوزارة.</p>
+  <a href="https://www.education.gov.dz/" target="_blank" rel="noopener">زيارة الموقع ↗</a>
+ </div>
+ <div class="resource">
+  <h3>ExamDZ</h3>
+  <p>موقع تعليمي مستقل للفروض والاختبارات.</p>
+  <a href="https://www.examdz.com/" target="_blank" rel="noopener">زيارة الموقع ↗</a>
+ </div>
+ <div class="resource">
+  <h3>Raji3DZ</h3>
+  <p>موارد تعليمية متنوعة.</p>
+  <a href="https://raji3dz.com/plan-du-site/" target="_blank" rel="noopener">زيارة الموقع ↗</a>
+ </div>
+ <div class="resource">
+  <h3>TwentyDZ</h3>
+  <p>مكتبة تعليمية مستقلة.</p>
+  <a href="https://twentydz.com/library/" target="_blank" rel="noopener">زيارة الموقع ↗</a>
+ </div>
+</section>
+
+</main>
+
+<footer>
+ <strong>DZ STUDY</strong><br>
+ منصة تعليمية جزائرية تهدف إلى تسهيل التعلم والمراجعة.<br>
+ جميع الحقوق محفوظة © 2026
+</footer>
+
+<script>
+const years={
+ primary:["السنة الأولى ابتدائي","السنة الثانية ابتدائي","السنة الثالثة ابتدائي","السنة الرابعة ابتدائي","السنة الخامسة ابتدائي"],
+ middle:["الأولى متوسط","الثانية متوسط","الثالثة متوسط","الرابعة متوسط"],
+ secondary:["الأولى ثانوي","الثانية ثانوي","الثالثة ثانوي"]
+};
+
+const subjects={
+ primary:["اللغة العربية","الرياضيات","اللغة الفرنسية","التربية الإسلامية","التربية العلمية","التاريخ والجغرافيا","اللغة الإنجليزية"],
+ middle:["اللغة العربية","الرياضيات","اللغة الفرنسية","اللغة الإنجليزية","العلوم الطبيعية","العلوم الفيزيائية","التاريخ والجغرافيا","التربية الإسلامية","التربية المدنية","الإعلام الآلي"],
+ secondary:["اللغة العربية","الرياضيات","اللغة الفرنسية","اللغة الإنجليزية","العلوم الطبيعية","العلوم الفيزيائية","التاريخ والجغرافيا","التربية الإسلامية","الإعلام الآلي","التكنولوجيا","الفلسفة"]
+};
+
+const branches=["جذع مشترك علوم وتكنولوجيا","جذع مشترك آداب","علوم تجريبية","رياضيات","تقني رياضي","تسيير واقتصاد","آداب وفلسفة","لغات أجنبية"];
+
+let stage="primary";
+
+const resources=[
+ {id:1,title:"الكتب المدرسية الرسمية",stage:"all",year:"all",branch:"all",subject:"all",term:"all",type:"books",source:"ONPS",official:true,url:"https://www.onps.dz/"},
+ {id:2,title:"عناوين الكتب المدرسية",stage:"all",year:"all",branch:"all",subject:"all",term:"all",type:"books",source:"وزارة التربية الوطنية",official:true,url:"https://www.education.gov.dz/2016/02/24/عناوين-الكتب-المدرسية/"},
+ {id:3,title:"بنك الفروض والاختبارات",stage:"all",year:"all",branch:"all",subject:"all",term:"all",type:"exams",source:"ExamDZ",official:false,url:"https://www.examdz.com/"},
+ {id:4,title:"المكتبة التعليمية",stage:"all",year:"all",branch:"all",subject:"all",term:"all",type:"lessons",source:"TwentyDZ",official:false,url:"https://twentydz.com/library/"},
+ {id:5,title:"موارد تعليمية متنوعة",stage:"all",year:"all",branch:"all",subject:"all",term:"all",type:"lessons",source:"Raji3DZ",official:false,url:"https://raji3dz.com/plan-du-site/"}
+];
+
+function fillSelect(id,values){
+ const select=document.getElementById(id);
+ select.innerHTML='<option value="all">الكل</option>';
+ values.forEach((v,i)=>{
+  const op=document.createElement("option");
+  op.value=id==="year"?String(i):v;
+  op.textContent=v;
+  select.appendChild(op);
+ });
+}
+
+function chooseStage(value,element){
+ stage=value;
+ document.querySelectorAll("#stages .tile").forEach(x=>x.classList.remove("active"));
+ element.classList.add("active");
+ document.getElementById("year").value="all";
+ document.getElementById("branch").value="all";
+ document.getElementById("subject").value="all";
+ fillSelect("year",years[stage]);
+ fillSelect("subject",subjects[stage]);
+ fillSelect("branch",stage==="secondary"?branches:[]);
+ render();
+}
+
+function chooseType(value){
+ document.getElementById("type").value=value;
+ render();
+ document.getElementById("results").scrollIntoView({behavior:"smooth"});
+}
+
+function render(){
+ const year=document.getElementById("year").value;
+ const branch=document.getElementById("branch").value;
+ const subject=document.getElementById("subject").value;
+ const term=document.getElementById("term").value;
+ const type=document.getElementById("type").value;
+ const query=document.getElementById("search").value.trim().toLowerCase();
+
+ const found=resources.filter(r=>
+  (r.stage==="all"||r.stage===stage)&&
+  (r.year==="all"||r.year===year)&&
+  (r.branch==="all"||r.branch===branch)&&
+  (r.subject==="all"||r.subject===subject)&&
+  (r.term==="all"||r.term===term)&&
+  (type==="all"||r.type===type)&&
+  (!query||(r.title+" "+r.source).toLowerCase().includes(query))
+ );
+
+ document.getElementById("count").textContent="عدد الموارد المتاحة: "+found.length;
+
+ const results=document.getElementById("results");
+ results.innerHTML="";
+
+ if(!found.length){
+  results.textContent="لا توجد موارد مسجلة بهذه المواصفات حاليًا.";
+  return;
+ }
+
+ found.forEach(r=>{
+  const card=document.createElement("div");
+  card.className="resource";
+  const title=document.createElement("h3");
+  title.textContent=r.title;
+  const source=document.createElement("p");
+  source.textContent="المصدر: "+r.source;
+  const status=document.createElement("span");
+  status.className="tag";
+  status.textContent=r.official?"مصدر رسمي":"مصدر مستقل";
+  const link=document.createElement("a");
+  link.href=r.url;
+  link.target="_blank";
+  link.rel="noopener";
+  link.textContent="فتح المصدر ↗";
+  card.append(title,source,status,document.createElement("br"),link);
+  results.appendChild(card);
+ });
+}
+
+function toggleTheme(){
+ document.body.classList.toggle("light");
+ localStorage.setItem("dz-theme",document.body.classList.contains("light")?"light":"dark");
+}
+
+if(localStorage.getItem("dz-theme")==="light"){
+ document.body.classList.add("light");
+}
+
+fillSelect("year",years.primary);
+fillSelect("subject",subjects.primary);
+fillSelect("branch",[]);
+render();
+</script>
+</body>
+</html>
