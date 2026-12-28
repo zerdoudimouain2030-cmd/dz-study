@@ -1,446 +1,73 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071326">
-<title>DZ STUDY | المنصة التعليمية</title>
-<style>
-:root{
- --bg:#061326;--panel:#0d2039;--panel2:#122b49;
- --blue:#168cff;--cyan:#00dcff;--text:#f2f7ff;
- --muted:#91a8c5;--line:#1c4266;
-}
-*{box-sizing:border-box}
-body{
- margin:0;background:var(--bg);color:var(--text);
- font-family:Tahoma,Arial,sans-serif;min-height:100vh;
-}
-body.light{
- --bg:#edf4ff;--panel:#fff;--panel2:#e5efff;
- --text:#10213b;--muted:#5c7190;--line:#c8d9ef;
-}
-body:before{
- content:"";position:fixed;inset:0;z-index:-1;
- background:
- radial-gradient(ellipse at 15% 10%,#087bff30,transparent 38%),
- radial-gradient(ellipse at 85% 75%,#00d9ff18,transparent 35%);
-}
-button,select,input{font:inherit}
-button{cursor:pointer}
-.topbar{
- display:flex;align-items:center;justify-content:space-between;
- padding:14px 5%;border-bottom:1px solid var(--line);
- background:var(--bg);position:sticky;top:0;z-index:5;
-}
-.logo{font-size:23px;font-weight:900}
-.logo span{color:var(--cyan)}
-.logo-icon{
- display:inline-grid;place-items:center;width:40px;height:40px;
- border-radius:12px;background:linear-gradient(135deg,#087bff,#00d9ff);
- color:white;margin-left:8px;
-}
-.actions{display:flex;gap:7px}
-.tool{
- background:var(--panel);color:var(--text);
- border:1px solid var(--line);padding:9px;border-radius:9px;
-}
-.hero{padding:42px 6% 25px;max-width:1200px;margin:auto}
-.hero small{color:var(--cyan);letter-spacing:2px}
-.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.4;margin:12px 0}
-.hero h1 span{color:var(--cyan);text-shadow:0 0 20px #00cfff55}
-.hero p{color:var(--muted);line-height:1.9;max-width:700px}
-.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
-.stat{
- background:var(--panel);border:1px solid var(--line);
- padding:11px 16px;border-radius:11px;min-width:105px;
-}
-.stat b{display:block;color:var(--cyan);font-size:20px}
-.stat small{color:var(--muted);letter-spacing:0}
-.container{max-width:1100px;margin:auto;padding:15px 5% 55px}
-.heading{display:flex;align-items:center;gap:10px;margin:25px 0 16px}
-.heading:before{content:"";width:4px;height:23px;background:var(--cyan)}
-.heading h2{font-size:19px;margin:0}
-.steps{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:18px}
-.step{
- padding:8px 11px;border:1px solid var(--line);
- border-radius:8px;color:var(--muted);font-size:12px;
-}
-.step.active{color:var(--cyan);border-color:var(--cyan)}
-.grid{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));
- gap:12px;
-}
-.card{
- background:linear-gradient(145deg,var(--panel2),var(--panel));
- border:1px solid var(--line);border-radius:14px;
- padding:18px;color:var(--text);text-align:right;
- min-height:110px;transition:.2s;position:relative;overflow:hidden;
-}
-.card:hover{transform:translateY(-3px);border-color:var(--cyan);box-shadow:0 0 22px #008cff25}
-.card .ico{font-size:25px;display:block;margin-bottom:12px}
-.card b{display:block;font-size:15px}
-.card small{display:block;color:var(--muted);margin-top:7px;line-height:1.6}
-.panel{
- background:var(--panel);border:1px solid var(--line);
- padding:18px;border-radius:15px;margin-top:15px;
-}
-.back{
- background:transparent;border:1px solid var(--line);
- color:var(--cyan);padding:9px 14px;border-radius:9px;margin-bottom:15px;
-}
-.search{
- width:100%;padding:13px;border-radius:10px;
- background:var(--panel2);color:var(--text);
- border:1px solid var(--line);outline:none;margin:10px 0 15px;
-}
-.source{
- border:1px solid var(--line);background:var(--panel2);
- padding:15px;border-radius:12px;margin:10px 0;
-}
-.source-top{display:flex;justify-content:space-between;gap:10px;align-items:center}
-.source h3{margin:0 0 7px;font-size:16px}
-.source p{color:var(--muted);font-size:13px;line-height:1.8;margin:7px 0}
-.source .tag{
- display:inline-block;color:var(--cyan);font-size:11px;
- background:#078bff18;padding:5px 8px;border-radius:6px;
- margin-bottom:8px;
-}
-.open{
- display:inline-block;text-decoration:none;
- background:linear-gradient(100deg,#087bff,#00aeea);
- color:white;padding:10px 14px;border-radius:9px;
- font-size:13px;font-weight:bold;
-}
-.notice{
- border:1px solid var(--line);background:#087bff12;
- padding:14px;border-radius:11px;color:var(--muted);
- font-size:13px;line-height:1.9;margin:15px 0;
-}
-.hidden{display:none!important}
-.footer{
- text-align:center;border-top:1px solid var(--line);
- padding:25px;color:var(--muted);font-size:12px;line-height:2;
-}
-@media(max-width:550px){
- .topbar{padding:11px 4%}.logo{font-size:18px}
- .hero{padding:30px 5%}
- .container{padding-inline:4%}
- .source-top{align-items:flex-start;flex-direction:column}
-}
-</style>
-</head>
 
-<body>
-<header class="topbar">
- <div class="logo"><span class="logo-icon">DZ</span>DZ <span>STUDY</span></div>
- <div class="actions">
-  <select id="lang" class="tool" aria-label="Language">
-   <option value="ar">العربية</option>
-   <option value="fr">Français</option>
-   <option value="en">English</option>
-  </select>
-  <select id="theme" class="tool" aria-label="Theme">
-   <option value="dark">◐</option>
-   <option value="light">☀</option>
-   <option value="auto">Auto</option>
-  </select>
- </div>
-</header>
-
-<section class="hero">
- <small>THE FUTURE OF LEARNING</small>
- <h1 id="hero">منصتك التعليمية<br><span>نحو مستقبل أفضل.</span></h1>
- <p id="intro">تعلم، تدرب، راجع واستعد للامتحانات. موارد تعليمية منظمة حسب المنهاج والطور والسنة والمادة.</p>
- <div class="stats">
-  <div class="stat"><b>12</b><small id="s1">سنة دراسية</small></div>
-  <div class="stat"><b>3</b><small id="s2">لغات</small></div>
-  <div class="stat"><b>4</b><small id="s3">مصادر موثوقة</small></div>
- </div>
-</section>
-
-<main class="container">
- <div class="heading"><h2 id="mainTitle">اختر مسارك الدراسي</h2></div>
- <div class="steps" id="steps"></div>
-
- <section id="stageScreen"><div class="grid" id="stageGrid"></div></section>
- <section id="yearScreen" class="hidden">
-  <button class="back" onclick="back()">← <span class="backLabel">رجوع</span></button>
-  <div class="grid" id="yearGrid"></div>
- </section>
- <section id="branchScreen" class="hidden">
-  <button class="back" onclick="back()">← <span class="backLabel">رجوع</span></button>
-  <div class="grid" id="branchGrid"></div>
- </section>
- <section id="typeScreen" class="hidden">
-  <button class="back" onclick="back()">← <span class="backLabel">رجوع</span></button>
-  <div class="grid" id="typeGrid"></div>
- </section>
- <section id="subjectScreen" class="hidden">
-  <button class="back" onclick="back()">← <span class="backLabel">رجوع</span></button>
-  <div class="grid" id="subjectGrid"></div>
- </section>
- <section id="termScreen" class="hidden">
-  <button class="back" onclick="back()">← <span class="backLabel">رجوع</span></button>
-  <div class="grid" id="termGrid"></div>
- </section>
-
- <section id="resultsScreen" class="hidden">
-  <button class="back" onclick="back()">← <span class="backLabel">رجوع</span></button>
-  <div class="panel">
-   <span class="tag" id="resultTag">مصادر تعليمية</span>
-   <h2 id="resultTitle">الموارد المناسبة لاختياراتك</h2>
-   <p id="selectionInfo" style="color:var(--muted);line-height:1.8"></p>
-   <input class="search" id="search" placeholder="ابحث في المصادر..." oninput="filterSources()">
-   <div id="sourcesList"></div>
-   <div class="notice" id="noSources"></div>
-  </div>
- </section>
-
- <div class="heading"><h2 id="officialHeading">المصادر الرسمية المعتمدة</h2></div>
- <div class="grid" id="officialGrid"></div>
-
- <div class="notice" id="disclaimer">
-  ملاحظة: يوجّه DZ STUDY إلى المصادر الأصلية. قد تتطلب بعض المنصات حسابًا، وقد لا تتوفر كل الملفات لكل سنة أو مادة. لا نعرض أي مورد على أنه رسمي إلا إذا كان منشورًا لدى جهة رسمية.
- </div>
-</main>
-
-<footer class="footer">
- <b>DZ STUDY</b><br>
- <span id="footer">منصة تعليمية للطلاب في الجزائر</span><br>
- © 2026 DZ STUDY
-</footer>
-
-<script>
-const I18N={
-ar:{
-hero:'منصتك التعليمية<br><span>نحو مستقبل أفضل.</span>',
-intro:'تعلم، تدرب، راجع واستعد للامتحانات. موارد تعليمية منظمة حسب المنهاج والطور والسنة والمادة.',
-s1:'سنة دراسية',s2:'لغات',s3:'مصادر موثوقة',
-main:'اختر مسارك الدراسي',back:'رجوع',
-stages:['الابتدائي','المتوسط','الثانوي'],
-stageDesc:['من الأولى إلى الخامسة','من الأولى إلى الرابعة','من الأولى إلى الثالثة'],
-years:['الأولى','الثانية','الثالثة','الرابعة','الخامسة'],
-branches1:['جذع مشترك علوم وتكنولوجيا','جذع مشترك آداب'],
-branches2:['علوم تجريبية','رياضيات','تقني رياضي','تسيير واقتصاد','آداب وفلسفة','لغات أجنبية'],
-types:['الدروس','التمارين','الفروض','الاختبارات','الملخصات','الحلول والتصحيحات','مواضيع الشهادات'],
-typeDesc:['الكتب والدروس التعليمية','تطبيقات وتدريبات','فروض الفصل','اختبارات التقييم','مراجعة مركزة','تصحيحات ومراجعة','BEM و BAC'],
-subjects:['اللغة العربية','اللغة الفرنسية','اللغة الإنجليزية','الرياضيات','العلوم الطبيعية','العلوم الفيزيائية','التاريخ والجغرافيا','التربية الإسلامية','التربية المدنية','الإعلام الآلي','التكنولوجيا','الفلسفة','الاقتصاد','التربية الفنية','التربية البدنية'],
-terms:['الفصل الأول','الفصل الثاني','الفصل الثالث'],
-official:'المصادر الرسمية المعتمدة',
-tag:'مصادر تعليمية',
-result:'المصادر المناسبة لاختياراتك',
-search:'ابحث في المصادر...',
-empty:'لا توجد مصادر مسجلة لهذا الاختيار حاليًا. جرّب مصدرًا رسميًا من القائمة أدناه.',
-disclaimer:'ملاحظة: يوجّه DZ STUDY إلى المصادر الأصلية. قد تتطلب بعض المنصات حسابًا، وقد لا تتوفر كل الملفات لكل سنة أو مادة. لا نعرض أي مورد على أنه رسمي إلا إذا كان منشورًا لدى جهة رسمية.',
-footer:'منصة تعليمية للطلاب في الجزائر',
-open:'فتح المصدر',
-onps:'الديوان الوطني للمطبوعات المدرسية',
-onpsDesc:'فهرس الكتب المدرسية الرسمية والكتب حسب الطور التعليمي.',
-onefd:'الديوان الوطني للتعليم والتكوين عن بعد',
-onefdDesc:'منصة الدروس والوثائق التعليمية والتحميل والفروض الإلكترونية. بعض الخدمات مخصصة للمسجلين.',
-ministry:'وزارة التربية الوطنية',
-ministryDesc:'الموقع الرسمي للوزارة ودليل الدواوين والمؤسسات التابعة لها.',
-onec:'الديوان الوطني للامتحانات والمسابقات',
-onecDesc:'الوصول إلى الديوان الرسمي عبر دليل وزارة التربية. راجع الإعلانات والخدمات الرسمية.',
-selection:'اختياراتك: ',
-notAvailable:'المصدر لا يضمن توفر ملف لكل مادة أو سنة. ابحث داخل الموقع الرسمي.'
-},
-fr:{
-hero:'Ta plateforme éducative<br><span>vers un meilleur avenir.</span>',
-intro:'Apprends, entraîne-toi et prépare tes examens avec des ressources organisées par niveau et matière.',
-s1:'années scolaires',s2:'langues',s3:'sources fiables',
-main:'Choisis ton parcours',back:'Retour',
-stages:['Primaire','Moyen','Secondaire'],
-stageDesc:['De la 1re à la 5e année','De la 1re à la 4e année','De la 1re à la 3e année'],
-years:['Première','Deuxième','Troisième','Quatrième','Cinquième'],
-branches1:['Tronc commun Sciences et Technologie','Tronc commun Lettres'],
-branches2:['Sciences expérimentales','Mathématiques','Technique Mathématique','Gestion et Économie','Lettres et Philosophie','Langues étrangères'],
-types:['Cours','Exercices','Devoirs','Tests','Résumés','Corrigés','Sujets des examens'],
-typeDesc:['Livres et cours','Exercices pratiques','Devoirs du trimestre','Évaluations','Révisions','Corrections','BEM et BAC'],
-subjects:['Arabe','Français','Anglais','Mathématiques','Sciences naturelles','Sciences physiques','Histoire-Géographie','Éducation islamique','Éducation civique','Informatique','Technologie','Philosophie','Économie','Arts','Éducation physique'],
-terms:['1er trimestre','2e trimestre','3e trimestre'],
-official:'Sources officielles',
-tag:'Sources éducatives',result:'Sources correspondant à tes choix',
-search:'Rechercher une source...',
-empty:'Aucune source enregistrée pour ce choix. Consulte les sources officielles ci-dessous.',
-disclaimer:'DZ STUDY redirige vers les sources originales. Certaines plateformes peuvent exiger un compte. Tous les fichiers ne sont pas nécessairement disponibles pour chaque année ou matière.',
-footer:'Plateforme éducative pour les élèves en Algérie',
-open:'Ouvrir la source',
-onps:'Office National des Publications Scolaires',
-onpsDesc:'Catalogue des manuels scolaires officiels.',
-onefd:'Office National d’Enseignement et de Formation à Distance',
-onefdDesc:'Cours, documents, téléchargements et devoirs électroniques. Certains services sont réservés aux inscrits.',
-ministry:'Ministère de l’Éducation Nationale',
-ministryDesc:'Site officiel du ministère et annuaire des organismes.',
-onec:'Office National des Examens et Concours',
-onecDesc:'Accès à l’organisme officiel via le ministère.',
-selection:'Tes choix : ',
-notAvailable:'La disponibilité des fichiers dépend du site officiel.'
-},
-en:{
-hero:'Your learning platform<br><span>towards a brighter future.</span>',
-intro:'Learn, practice, revise and prepare for exams with resources organized by level and subject.',
-s1:'school years',s2:'languages',s3:'trusted sources',
-main:'Choose your learning path',back:'Back',
-stages:['Primary','Middle School','Secondary'],
-stageDesc:['Year 1 to Year 5','Year 1 to Year 4','Year 1 to Year 3'],
-years:['First','Second','Third','Fourth','Fifth'],
-branches1:['Common Core Science and Technology','Common Core Arts'],
-branches2:['Experimental Sciences','Mathematics','Technical Mathematics','Management and Economics','Arts and Philosophy','Foreign Languages'],
-types:['Lessons','Exercises','Homework','Tests','Summaries','Solutions','Exam papers'],
-typeDesc:['Books and lessons','Practice exercises','Term homework','Assessments','Revision','Corrections','BEM and BAC'],
-subjects:['Arabic','French','English','Mathematics','Natural Sciences','Physics','History and Geography','Islamic Education','Civic Education','Computer Science','Technology','Philosophy','Economics','Arts','Physical Education'],
-terms:['Term 1','Term 2','Term 3'],
-official:'Official trusted sources',
-tag:'Learning sources',result:'Sources matching your choices',
-search:'Search sources...',
-empty:'No source is registered for this selection. Try the official sources below.',
-disclaimer:'DZ STUDY directs users to original sources. Some platforms may require an account. Not all files are necessarily available for every year or subject.',
-footer:'Educational platform for students in Algeria',
-open:'Open source',
-onps:'National Office of School Publications',
-onpsDesc:'Catalogue of official school textbooks.',
-onefd:'National Office for Distance Education',
-onefdDesc:'Lessons, documents, downloads and electronic assignments. Some services are for registered learners.',
-ministry:'Ministry of National Education',
-ministryDesc:'Official ministry website and directory of institutions.',
-onec:'National Office of Examinations and Competitions',
-onecDesc:'Access the official body through the ministry directory.',
-selection:'Your choices: ',
-notAvailable:'File availability depends on the official website.'
+{
+  "version": "1.0",
+  "platform": "DZ STUDY",
+  "description": "مكتبة الموارد التعليمية الجزائرية",
+  "resources": [
+    {
+      "id": 1,
+      "title": "الكتب المدرسية الرسمية",
+      "stage": "all",
+      "year": "all",
+      "branch": "all",
+      "subject": "all",
+      "term": "all",
+      "type": "books",
+      "source": "الديوان الوطني للمطبوعات المدرسية",
+      "official": true,
+      "url": "https://www.onps.dz/"
+    },
+    {
+      "id": 2,
+      "title": "عناوين الكتب المدرسية",
+      "stage": "all",
+      "year": "all",
+      "branch": "all",
+      "subject": "all",
+      "term": "all",
+      "type": "books",
+      "source": "وزارة التربية الوطنية",
+      "official": true,
+      "url": "https://www.education.gov.dz/2016/02/24/عناوين-الكتب-المدرسية/"
+    },
+    {
+      "id": 3,
+      "title": "بنك الفروض والاختبارات",
+      "stage": "all",
+      "year": "all",
+      "branch": "all",
+      "subject": "all",
+      "term": "all",
+      "type": "exams",
+      "source": "ExamDZ",
+      "official": false,
+      "url": "https://www.examdz.com/"
+    },
+    {
+      "id": 4,
+      "title": "المكتبة التعليمية",
+      "stage": "all",
+      "year": "all",
+      "branch": "all",
+      "subject": "all",
+      "term": "all",
+      "type": "lessons",
+      "source": "TwentyDZ",
+      "official": false,
+      "url": "https://twentydz.com/library/"
+    },
+    {
+      "id": 5,
+      "title": "موارد تعليمية متنوعة",
+      "stage": "all",
+      "year": "all",
+      "branch": "all",
+      "subject": "all",
+      "term": "all",
+      "type": "lessons",
+      "source": "Raji3DZ",
+      "official": false,
+      "url": "https://raji3dz.com/plan-du-site/"
+    }
+  ]
 }
-};
-
-const urls={
- onps:"https://www.onps.dz/category/الكتب/scolaires",
- onpsHome:"https://www.onps.dz/",
- onefd:"https://www.onefd.edu.dz/",
- onefdDownloads:"https://www.onefd.edu.dz/telechargement.html",
- onefdHomework:"https://www.onefd.edu.dz/devoir-electronique/",
- ministry:"https://www.education.gov.dz/",
- directory:"https://www.education.gov.dz/هيئات-تحت-الوصاية/الدواوين-تحت-الوصاية/"
-};
-
-const sourceData=[
- {id:"onps",url:urls.onps,stages:["primary","middle","secondary"],types:[0,1,4],titleKey:"onps",descKey:"onpsDesc",kind:"كتب مدرسية رسمية"},
- {id:"onefd",url:urls.onefdDownloads,stages:["middle","secondary"],types:[0,1,4,5],titleKey:"onefd",descKey:"onefdDesc",kind:"دروس ووثائق"},
- {id:"homework",url:urls.onefdHomework,stages:["middle","secondary"],types:[2,3],titleKey:"onefd",descKey:"onefdDesc",kind:"فروض إلكترونية"},
- {id:"ministry",url:urls.directory,stages:["primary","middle","secondary"],types:[0,1,2,3,4,5,6],titleKey:"ministry",descKey:"ministryDesc",kind:"دليل رسمي"},
- {id:"onec",url:"https://www.onec.dz/",stages:["middle","secondary"],types:[6],titleKey:"onec",descKey:"onecDesc",kind:"امتحانات رسمية"}
-];
-
-const stages=[
- {id:"primary",icon:"🎒",years:5},
- {id:"middle",icon:"📘",years:4},
- {id:"secondary",icon:"🎓",years:3}
-];
-const typeIcons=["📖","✍️","📝","📋","📚","✅","🏆"];
-const subjectIcons=["🗣️","🇫🇷","🇬🇧","📐","🧬","⚛️","🌍","☪️","🏛️","💻","⚙️","💭","📊","🎨","⚽"];
-
-let state={
- lang:localStorage.getItem("dz-lang")||"ar",
- theme:localStorage.getItem("dz-theme")||"dark",
- stage:null,year:null,branch:null,type:null,subject:null,term:null
-};
-function T(){return I18N[state.lang]}
-function $(id){return document.getElementById(id)}
-function show(id){
- ["stageScreen","yearScreen","branchScreen","typeScreen","subjectScreen","termScreen","resultsScreen"]
- .forEach(x=>$(x).classList.add("hidden"));
- $(id).classList.remove("hidden");
-}
-function makeCard(icon,title,desc,fn){
- let b=document.createElement("button");b.className="card";
- let i=document.createElement("span");i.className="ico";i.textContent=icon;
- let strong=document.createElement("b");strong.textContent=title;
- let small=document.createElement("small");small.textContent=desc||"";
- b.append(i,strong,small);b.onclick=fn;return b;
-}
-function currentStep(){
- if(!state.stage)return 0;
- if(state.stage==="secondary"&&state.branch===null)return 2;
- if(state.type===null)return state.stage==="secondary"?3:2;
- if(state.subject===null)return state.stage==="secondary"?4:3;
- if(state.term===null)return state.stage==="secondary"?5:4;
- return 6;
-}
-function renderSteps(){
- let t=T(),arr=[state.lang==="ar"?"الطور":state.lang==="fr"?"Cycle":"Stage",
- state.lang==="ar"?"السنة":state.lang==="fr"?"Année":"Year"];
- if(state.stage==="secondary")arr.push(state.lang==="ar"?"الشعبة":state.lang==="fr"?"Filière":"Stream");
- arr.push(state.lang==="ar"?"نوع المحتوى":state.lang==="fr"?"Contenu":"Content",
- state.lang==="ar"?"المادة":state.lang==="fr"?"Matière":"Subject",
- state.lang==="ar"?"الفصل":state.lang==="fr"?"Trimestre":"Term");
- $("steps").innerHTML="";
- arr.forEach((x,i)=>{
-  let s=document.createElement("span");s.className="step"+(i===currentStep()?" active":"");
-  s.textContent=(i+1)+" · "+x;$("steps").append(s);
- });
-}
-function renderStages(){
- $("stageGrid").innerHTML="";
- stages.forEach((s,i)=>{
-  $("stageGrid").append(makeCard(s.icon,T().stages[i],T().stageDesc[i],()=>{
-   state.stage=s.id;state.year=null;state.branch=null;state.type=null;state.subject=null;state.term=null;
-   renderYears();renderSteps();show("yearScreen");
-  }));
- });
-}
-function renderYears(){
- $("yearGrid").innerHTML="";
- let count=stages.find(x=>x.id===state.stage).years;
- for(let i=1;i<=count;i++){
-  let name=T().years[i-1];
-  $("yearGrid").append(makeCard("📘",name,T().back,()=>{
-   state.year=i;state.branch=null;state.type=null;state.subject=null;state.term=null;
-   if(state.stage==="secondary")renderBranches();else renderTypes();
-  }));
- }
-}
-function renderBranches(){
- $("branchGrid").innerHTML="";
- let list=state.year===1?T().branches1:T().branches2;
- list.forEach(name=>{
-  $("branchGrid").append(makeCard("🧭",name,"",()=>{
-   state.branch=name;renderTypes();
-  }));
- });
- renderSteps();show("branchScreen");
-}
-function renderTypes(){
- $("typeGrid").innerHTML="";
- T().types.forEach((name,i)=>{
-  $("typeGrid").append(makeCard(typeIcons[i],name,T().typeDesc[i],()=>{
-   state.type=i;state.subject=null;state.term=null;renderSubjects();
-  }));
- });
- renderSteps();show("typeScreen");
-}
-function renderSubjects(){
- $("subjectGrid").innerHTML="";
- T().subjects.forEach((name,i)=>{
-  $("subjectGrid").append(makeCard(subjectIcons[i],name,"",()=>{
-   state.subject=name;renderTerms();
-  }));
- });
- renderSteps();show("subjectScreen");
-}
-function renderTerms(){
- $("termGrid").innerHTML="";
- T().terms.forEach((name,i)=>{
-  $("termGrid").append(makeCard("📅",name,"",()=>{
-   state.term=i+1;renderResults();
-  }));
- });
- renderSteps();show("termScreen");
-}
-function renderResults(){
- const t=T();
- $("selectionInfo").textContent=t.selection+
- [t.stages[stages.findIndex(s=>s.id===state.stage)],T().years[state.year-1],
- state.branch||"",T().types[state.type],state.subject,T().terms[state.term-1]]
- .filter(Boolean).join(" / ");
- $("search").value="";
- const list=sourceData.filter(s=>
-  s.stages.includes(state.stage)&&s.type
