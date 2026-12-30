@@ -55,15 +55,15 @@ button,input,select{font:inherit}
 .card h3{margin:9px 0 5px;font-size:16px}
 .card p{margin:0;color:var(--muted);font-size:12px;line-height:1.6}
 .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}
-.pill{font-size:12px;border-radius:30px;padding:6px 10px;background:#17375e;color:#cde8ff;border:1px solid #2b5681}
+.pill{font-size:12px;border-radius:30px;padding:6px 10px;background:#17375e;color:#cde8ff;border:1px solid #2b5681;cursor:pointer}
 .controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;background:var(--panel);border:1px solid var(--line);padding:14px;border-radius:17px}
 .field label{display:block;color:var(--muted);font-size:12px;margin:0 0 6px}
 .field input,.field select{width:100%;background:#07162b;border:1px solid var(--line);color:var(--text);padding:11px;border-radius:10px;outline:none}
 .results{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:13px}
 .resource{display:flex;flex-direction:column;gap:9px}
 .resource .meta{font-size:11px;color:var(--cyan)}
-.resource a.open{display:inline-flex;align-items:center;justify-content:center;background:#173d6b;border:1px solid #2d639b;border-radius:10px;padding:9px 12px;font-size:13px;margin-top:auto}
-.resource a.open:hover{background:#20558f}
+.resource a.open,.card a.open{display:inline-flex;align-items:center;justify-content:center;background:#173d6b;border:1px solid #2d639b;border-radius:10px;padding:9px 12px;font-size:13px;margin-top:10px}
+.resource a.open:hover,.card a.open:hover{background:#20558f}
 .notice{border:1px solid #80652b;background:#332a15;color:#f8e7b3;padding:13px 15px;border-radius:13px;font-size:13px;line-height:1.7}
 .source-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .source{display:flex;gap:12px;align-items:center}
@@ -234,4 +234,3 @@ button,input,select{font:inherit}
 <div><b>DzExams</b><p>فروض واختبارات وحلول</p><a href="https://dzexams.com" target="_blank" rel="noopener">dzexams.com ↗</a></div>
 </div>
 
-<div class="card source">
